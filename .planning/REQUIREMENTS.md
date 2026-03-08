@@ -37,7 +37,7 @@
 
 - [x] **BASE-01**: Agent learns normal traffic patterns per AP over a configurable observation period
 - [x] **BASE-02**: Agent establishes baseline client counts, bandwidth, and RF conditions per time-of-day/week
-- [ ] **BASE-03**: Agent stores past recommendations with timestamps and tracks whether they were acted on
+- [x] **BASE-03**: Agent stores past recommendations with timestamps and tracks whether they were acted on
 - [x] **BASE-04**: Agent tracks network topology changes over time (new devices, removals, moves, config changes)
 - [x] **BASE-05**: Agent tracks anomaly history and resolution status to suppress known issues
 - [x] **BASE-06**: Agent runs in observation-only mode during initial baseline period (no recommendations)
@@ -49,9 +49,9 @@
 - [x] **INTL-03**: Claude agent detects anomalies: bandwidth spikes, unusual client behavior, topology changes, device health degradation
 - [x] **INTL-04**: Claude agent provides capacity planning: AP load distribution, bandwidth trends, growth projections
 - [x] **INTL-05**: Claude agent uses tool-use to query telemetry store, fetch device details, and compare against baselines
-- [ ] **INTL-06**: Claude agent sends delta-only payloads (changes since last analysis) to manage API costs
-- [ ] **INTL-07**: Claude agent produces recommendations with severity, confidence, affected devices, and specific action items
-- [ ] **INTL-08**: Claude agent uses prompt caching for static context (network topology, device inventory)
+- [x] **INTL-06**: Claude agent sends delta-only payloads (changes since last analysis) to manage API costs
+- [x] **INTL-07**: Claude agent produces recommendations with severity, confidence, affected devices, and specific action items
+- [x] **INTL-08**: Claude agent uses prompt caching for static context (network topology, device inventory)
 
 ### Persistence
 
@@ -169,7 +169,7 @@
 | METR-03 | Phase 2 | Complete |
 | BASE-01 | Phase 3 | Complete |
 | BASE-02 | Phase 3 | Complete |
-| BASE-03 | Phase 3 | Pending |
+| BASE-03 | Phase 3 | Complete |
 | BASE-04 | Phase 3 | Complete |
 | BASE-05 | Phase 3 | Complete |
 | BASE-06 | Phase 3 | Complete |
@@ -178,9 +178,9 @@
 | INTL-03 | Phase 3 | Complete |
 | INTL-04 | Phase 3 | Complete |
 | INTL-05 | Phase 3 | Complete |
-| INTL-06 | Phase 3 | Pending |
-| INTL-07 | Phase 3 | Pending |
-| INTL-08 | Phase 3 | Pending |
+| INTL-06 | Phase 3 | Complete |
+| INTL-07 | Phase 3 | Complete |
+| INTL-08 | Phase 3 | Complete |
 | API-01 | Phase 4 | Pending |
 | API-02 | Phase 4 | Pending |
 | API-03 | Phase 4 | Pending |

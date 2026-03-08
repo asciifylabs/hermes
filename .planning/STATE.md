@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 03-02-PLAN.md
-last_updated: "2026-03-08T14:05:01Z"
+stopped_at: Completed 03-03-PLAN.md
+last_updated: "2026-03-08T14:12:28.766Z"
 last_activity: 2026-03-08 -- Completed 03-02 (Claude agent tools)
 progress:
   total_phases: 5
-  completed_phases: 2
+  completed_phases: 3
   total_plans: 11
-  completed_plans: 10
+  completed_plans: 11
   percent: 91
 ---
 
@@ -59,6 +59,7 @@ Progress: [█████████░] 91%
 | Phase 03 P01 | 4 | 3 tasks | 10 files |
 | Phase 03 P02 | 5 | 3 tasks | 7 files |
 | Phase 03-intelligence P01 | 4 | 2 tasks | 7 files |
+| Phase 03 P03 | 4 | 2 tasks | 6 files |
 
 ## Accumulated Context
 
@@ -102,6 +103,9 @@ Recent decisions affecting current work:
 - [Phase 03-02]: RF baseline join uses current hour_of_week for time-appropriate comparison
 - [Phase 03-02]: Security unknown clients identified by MACs in telemetry not present in devices table
 - [Phase 03-02]: Topology changes use last_seen recency classification rather than separate events table
+- [Phase 03]: Manual agentic loop (not toolRunner) for full prompt caching and token tracking control
+- [Phase 03]: Recommendation deduplication by title+type match in 24h window
+- [Phase 03]: Agent exposes _client getter/setter for test mock injection
 
 ### Pending Todos
 
@@ -114,6 +118,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-08T14:05:01Z
-Stopped at: Completed 03-02-PLAN.md
+Last session: 2026-03-08T14:12:28.765Z
+Stopped at: Completed 03-03-PLAN.md
 Resume file: None
