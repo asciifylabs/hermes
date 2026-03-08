@@ -44,11 +44,11 @@
 
 ### Intelligence
 
-- [ ] **INTL-01**: Claude agent analyzes RF environment and recommends channel selection, power adjustments, and band steering
-- [ ] **INTL-02**: Claude agent analyzes security posture: VLAN segmentation gaps, unknown/unauthorized clients, IDS/IPS event patterns
+- [x] **INTL-01**: Claude agent analyzes RF environment and recommends channel selection, power adjustments, and band steering
+- [x] **INTL-02**: Claude agent analyzes security posture: VLAN segmentation gaps, unknown/unauthorized clients, IDS/IPS event patterns
 - [x] **INTL-03**: Claude agent detects anomalies: bandwidth spikes, unusual client behavior, topology changes, device health degradation
-- [ ] **INTL-04**: Claude agent provides capacity planning: AP load distribution, bandwidth trends, growth projections
-- [ ] **INTL-05**: Claude agent uses tool-use to query telemetry store, fetch device details, and compare against baselines
+- [x] **INTL-04**: Claude agent provides capacity planning: AP load distribution, bandwidth trends, growth projections
+- [x] **INTL-05**: Claude agent uses tool-use to query telemetry store, fetch device details, and compare against baselines
 - [ ] **INTL-06**: Claude agent sends delta-only payloads (changes since last analysis) to manage API costs
 - [ ] **INTL-07**: Claude agent produces recommendations with severity, confidence, affected devices, and specific action items
 - [ ] **INTL-08**: Claude agent uses prompt caching for static context (network topology, device inventory)
@@ -173,11 +173,11 @@
 | BASE-04 | Phase 3 | Complete |
 | BASE-05 | Phase 3 | Complete |
 | BASE-06 | Phase 3 | Complete |
-| INTL-01 | Phase 3 | Pending |
-| INTL-02 | Phase 3 | Pending |
+| INTL-01 | Phase 3 | Complete |
+| INTL-02 | Phase 3 | Complete |
 | INTL-03 | Phase 3 | Complete |
-| INTL-04 | Phase 3 | Pending |
-| INTL-05 | Phase 3 | Pending |
+| INTL-04 | Phase 3 | Complete |
+| INTL-05 | Phase 3 | Complete |
 | INTL-06 | Phase 3 | Pending |
 | INTL-07 | Phase 3 | Pending |
 | INTL-08 | Phase 3 | Pending |

@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 03-01-PLAN.md
-last_updated: "2026-03-08T14:04:36.086Z"
-last_activity: 2026-03-08 -- Completed 02-04 (Prometheus metrics)
+stopped_at: Completed 03-02-PLAN.md
+last_updated: "2026-03-08T14:05:01Z"
+last_activity: 2026-03-08 -- Completed 03-02 (Claude agent tools)
 progress:
   total_phases: 5
   completed_phases: 2
   total_plans: 11
-  completed_plans: 9
-  percent: 88
+  completed_plans: 10
+  percent: 91
 ---
 
 # Project State
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-03-08)
 ## Current Position
 
 Phase: 3 of 5 (Intelligence)
-Plan: 1 of 3 in current phase
+Plan: 2 of 3 in current phase
 Status: In Progress
-Last activity: 2026-03-08 -- Completed 03-01 (Baseline engine and anomaly detection)
+Last activity: 2026-03-08 -- Completed 03-02 (Claude agent tools)
 
-Progress: [████████░░] 82%
+Progress: [█████████░] 91%
 
 ## Performance Metrics
 
@@ -56,6 +56,8 @@ Progress: [████████░░] 82%
 | Phase 02-data-pipeline P04 | 3 min | 3 tasks | 8 files |
 | Phase 02-data-pipeline P03 | 4 | 2 tasks | 11 files |
 | Phase 02 P05 | 3 | 2 tasks | 3 files |
+| Phase 03 P01 | 4 | 3 tasks | 10 files |
+| Phase 03 P02 | 5 | 3 tasks | 7 files |
 | Phase 03-intelligence P01 | 4 | 2 tasks | 7 files |
 
 ## Accumulated Context
@@ -95,6 +97,11 @@ Recent decisions affecting current work:
 - [Phase 03-01]: Full recompute from telemetry_hourly for baseline simplicity and idempotency
 - [Phase 03-01]: ISO 8601 strftime format in SQLite WHERE clause to match project timestamp convention
 - [Phase 03-01]: Population stddev (not sample) since we compute over all observed values
+- [Phase 03-02]: betaZodTool used directly from SDK beta path -- API stable enough for production use
+- [Phase 03-02]: Tool handlers return plain objects; tools layer handles JSON.stringify
+- [Phase 03-02]: RF baseline join uses current hour_of_week for time-appropriate comparison
+- [Phase 03-02]: Security unknown clients identified by MACs in telemetry not present in devices table
+- [Phase 03-02]: Topology changes use last_seen recency classification rather than separate events table
 
 ### Pending Todos
 
@@ -107,6 +114,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-08T14:04:36.085Z
-Stopped at: Completed 03-01-PLAN.md
+Last session: 2026-03-08T14:05:01Z
+Stopped at: Completed 03-02-PLAN.md
 Resume file: None
