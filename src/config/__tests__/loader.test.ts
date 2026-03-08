@@ -120,6 +120,47 @@ unifi:
     expect(config.unifi.site).toBe('default');
     expect(config.unifi.verify_ssl).toBe(false);
   });
+
+  it('applies metrics config defaults correctly', () => {
+    const config = loadConfig(join(tempDir, 'nonexistent.yaml'));
+
+    expect(config.metrics.enabled).toBe(true);
+    expect(config.metrics.port).toBe(9090);
+  });
+
+  it('applies collection interval config defaults correctly', () => {
+    const config = loadConfig(join(tempDir, 'nonexistent.yaml'));
+
+    expect(config.collection.intervals.fast_ms).toBe(30000);
+    expect(config.collection.intervals.medium_ms).toBe(120000);
+    expect(config.collection.intervals.slow_ms).toBe(300000);
+    expect(config.collection.intervals.rare_ms).toBe(900000);
+    expect(config.collection.comprehensive_interval_ms).toBe(900000);
+    expect(config.collection.event_buffer_size).toBe(1000);
+  });
+
+  it('allows overriding metrics and collection config', () => {
+    const yamlContent = `
+metrics:
+  port: 8080
+  enabled: false
+collection:
+  intervals:
+    fast_ms: 15000
+  event_buffer_size: 500
+`;
+    const configPath = join(tempDir, 'custom.yaml');
+    writeFileSync(configPath, yamlContent);
+
+    const config = loadConfig(configPath);
+
+    expect(config.metrics.port).toBe(8080);
+    expect(config.metrics.enabled).toBe(false);
+    expect(config.collection.intervals.fast_ms).toBe(15000);
+    // Non-overridden intervals keep defaults
+    expect(config.collection.intervals.medium_ms).toBe(120000);
+    expect(config.collection.event_buffer_size).toBe(500);
+  });
 });
 
 describe('getCredentials', () => {

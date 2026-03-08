@@ -30,6 +30,24 @@ export const UnifiSchema = z.object({
   verify_ssl: z.boolean().default(false),
 });
 
+export const CollectionIntervalsSchema = z.object({
+  fast_ms: z.number().int().positive().default(30000),
+  medium_ms: z.number().int().positive().default(120000),
+  slow_ms: z.number().int().positive().default(300000),
+  rare_ms: z.number().int().positive().default(900000),
+});
+
+export const CollectionSchema = z.object({
+  intervals: CollectionIntervalsSchema.default({
+    fast_ms: 30000,
+    medium_ms: 120000,
+    slow_ms: 300000,
+    rare_ms: 900000,
+  }),
+  comprehensive_interval_ms: z.number().int().positive().default(900000),
+  event_buffer_size: z.number().int().positive().default(1000),
+});
+
 export const MetricsSchema = z.object({
   enabled: z.boolean().default(true),
   port: z.number().int().positive().default(9090),
@@ -59,6 +77,16 @@ export const SentinelConfigSchema = z.object({
   metrics: MetricsSchema.default({
     enabled: true,
     port: 9090,
+  }),
+  collection: CollectionSchema.default({
+    intervals: {
+      fast_ms: 30000,
+      medium_ms: 120000,
+      slow_ms: 300000,
+      rare_ms: 900000,
+    },
+    comprehensive_interval_ms: 900000,
+    event_buffer_size: 1000,
   }),
 });
 
