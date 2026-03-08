@@ -157,15 +157,13 @@ describe('downsampleToDaily', () => {
   }
 
   it('aggregates hourly data into daily rows', () => {
-    const baseDate = new Date();
-    baseDate.setDate(baseDate.getDate() - 5); // 5 days ago
+    // Use explicit UTC timestamps to avoid timezone issues with strftime grouping
+    const baseDay = '2026-02-15';
 
-    // Insert 3 hourly rows for same day
-    for (let h = 0; h < 3; h++) {
-      const hourTs = new Date(baseDate);
-      hourTs.setHours(h, 0, 0, 0);
-      insertHourly('aa:bb:cc:dd:ee:ff', 'cpu', hourTs.toISOString(), 30 + h * 10, 20 + h * 10, 40 + h * 10, 12);
-    }
+    // Insert 3 hourly rows for same UTC day
+    insertHourly('aa:bb:cc:dd:ee:ff', 'cpu', `${baseDay}T10:00:00.000Z`, 30, 20, 40, 12);
+    insertHourly('aa:bb:cc:dd:ee:ff', 'cpu', `${baseDay}T11:00:00.000Z`, 40, 30, 50, 12);
+    insertHourly('aa:bb:cc:dd:ee:ff', 'cpu', `${baseDay}T12:00:00.000Z`, 50, 40, 60, 12);
     // avg of avgs: (30+40+50)/3 = 40, min of mins: 20, max of maxes: 60, sum of counts: 36
 
     const aggregated = downsampleToDaily(db, 1);
@@ -188,11 +186,7 @@ describe('downsampleToDaily', () => {
   });
 
   it('is idempotent', () => {
-    const baseDate = new Date();
-    baseDate.setDate(baseDate.getDate() - 5);
-    baseDate.setHours(10, 0, 0, 0);
-
-    insertHourly('aa:bb:cc:dd:ee:ff', 'cpu', baseDate.toISOString(), 50, 40, 60, 12);
+    insertHourly('aa:bb:cc:dd:ee:ff', 'cpu', '2026-02-15T10:00:00.000Z', 50, 40, 60, 12);
 
     downsampleToDaily(db, 1);
     expect(dailyCount()).toBe(1);
