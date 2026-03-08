@@ -47,7 +47,7 @@ Plans:
   3. Agent buffers events during brief WebSocket disconnections and processes them on reconnect
   4. Agent runs scheduled comprehensive analysis at configurable intervals (default 15 min)
   5. Prometheus /metrics endpoint exposes all collected telemetry with device name, type, site, and AP radio labels, ready for Grafana dashboards
-**Plans:** 5 plans
+**Plans:** 1/5 plans executed
 
 Plans:
 - [ ] 02-01-PLAN.md — Collector types, Zod schemas, and core collectors (devices, clients, RF)
@@ -111,7 +111,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 3/3 | Complete | 2026-03-08 |
-| 2. Data Pipeline | 0/5 | Not started | - |
+| 2. Data Pipeline | 1/5 | In Progress|  |
 | 3. Intelligence | 0/3 | Not started | - |
 | 4. Interfaces | 0/3 | Not started | - |
 | 5. Hardening | 0/2 | Not started | - |

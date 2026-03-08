@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: completed
-stopped_at: Completed 01-03-PLAN.md
-last_updated: "2026-03-08T13:07:54.676Z"
+stopped_at: Completed 02-01-PLAN.md
+last_updated: "2026-03-08T13:31:10.714Z"
 last_activity: 2026-03-08 -- Completed 01-03 (SQLite persistence layer)
 progress:
   total_phases: 5
   completed_phases: 1
-  total_plans: 3
-  completed_plans: 3
+  total_plans: 8
+  completed_plans: 4
   percent: 100
 ---
 
@@ -21,16 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-08)
 
 **Core value:** Continuously watches your entire UniFi network so you don't have to -- surfacing RF issues, security gaps, anomalies, and optimization opportunities with specific, actionable recommendations backed by historical context.
-**Current focus:** Phase 1: Foundation
+**Current focus:** Phase 2: Data Pipeline
 
 ## Current Position
 
-Phase: 1 of 5 (Foundation)
-Plan: 3 of 3 in current phase
-Status: Phase Complete
-Last activity: 2026-03-08 -- Completed 01-03 (SQLite persistence layer)
+Phase: 2 of 5 (Data Pipeline)
+Plan: 1 of 5 in current phase
+Status: In Progress
+Last activity: 2026-03-08 -- Completed 02-01 (Core collectors)
 
-Progress: [██████████] 100%
+Progress: [█████░░░░░] 50%
 
 ## Performance Metrics
 
@@ -51,6 +51,7 @@ Progress: [██████████] 100%
 
 *Updated after each plan completion*
 | Phase 01-foundation P03 | 4 min | 2 tasks | 10 files |
+| Phase 02-data-pipeline P01 | 3 min | 2 tasks | 11 files |
 
 ## Accumulated Context
 
@@ -70,6 +71,9 @@ Recent decisions affecting current work:
 - [Phase 01-03]: UNIQUE constraints on summary tables for idempotent INSERT OR REPLACE downsampling
 - [Phase 01-03]: ISO 8601 TEXT timestamps in all tables for portability and string comparison
 - [Phase 01-03]: BatchWriter uses generic Record with column-ordered value extraction
+- [Phase 02-01]: Collector factory functions (not classes) return Collector interface for simplicity
+- [Phase 02-01]: Client collector aggregates per-AP counts only to avoid Prometheus cardinality explosion
+- [Phase 02-01]: Endpoints stored without /api/s/{site} prefix; collectors build full path at call time
 
 ### Pending Todos
 
@@ -82,6 +86,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-08T13:04:29.337Z
-Stopped at: Completed 01-03-PLAN.md
+Last session: 2026-03-08T13:31:10.712Z
+Stopped at: Completed 02-01-PLAN.md
 Resume file: None

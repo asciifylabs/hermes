@@ -15,13 +15,13 @@
 
 ### Data Collection
 
-- [ ] **COLL-01**: Agent polls all UniFi device types (gateways, switches, APs) for health, status, firmware, and uptime
-- [ ] **COLL-02**: Agent polls connected client list with signal strength, connection type, bandwidth usage, and AP association
-- [ ] **COLL-03**: Agent collects RF environment data per AP: channel utilization, interference, noise floor, tx/rx rates
+- [x] **COLL-01**: Agent polls all UniFi device types (gateways, switches, APs) for health, status, firmware, and uptime
+- [x] **COLL-02**: Agent polls connected client list with signal strength, connection type, bandwidth usage, and AP association
+- [x] **COLL-03**: Agent collects RF environment data per AP: channel utilization, interference, noise floor, tx/rx rates
 - [ ] **COLL-04**: Agent detects rogue APs via RF scan data
 - [ ] **COLL-05**: Agent collects IDS/IPS events with severity, category, and source/destination
 - [ ] **COLL-06**: Agent collects DPI statistics by application and category per client
-- [ ] **COLL-07**: Agent checks firmware update availability for all managed devices
+- [x] **COLL-07**: Agent checks firmware update availability for all managed devices
 - [ ] **COLL-08**: Agent collects VLAN configuration and network topology
 - [ ] **COLL-09**: Agent collects site-level system health and resource utilization
 
@@ -150,13 +150,13 @@
 | OPS-01 | Phase 1 | Complete |
 | OPS-05 | Phase 1 | Complete |
 | OPS-06 | Phase 1 | Complete |
-| COLL-01 | Phase 2 | Pending |
-| COLL-02 | Phase 2 | Pending |
-| COLL-03 | Phase 2 | Pending |
+| COLL-01 | Phase 2 | Complete |
+| COLL-02 | Phase 2 | Complete |
+| COLL-03 | Phase 2 | Complete |
 | COLL-04 | Phase 2 | Pending |
 | COLL-05 | Phase 2 | Pending |
 | COLL-06 | Phase 2 | Pending |
-| COLL-07 | Phase 2 | Pending |
+| COLL-07 | Phase 2 | Complete |
 | COLL-08 | Phase 2 | Pending |
 | COLL-09 | Phase 2 | Pending |
 | RT-01 | Phase 2 | Pending |
