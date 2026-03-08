@@ -78,9 +78,9 @@
 
 ### Output — Web Dashboard
 
-- [ ] **DASH-01**: Dashboard shows real-time network topology and device health
-- [ ] **DASH-02**: Dashboard displays active recommendations with severity indicators
-- [ ] **DASH-03**: Dashboard shows historical charts for key metrics (bandwidth, client count, RF quality)
+- [x] **DASH-01**: Dashboard shows real-time network topology and device health
+- [x] **DASH-02**: Dashboard displays active recommendations with severity indicators
+- [x] **DASH-03**: Dashboard shows historical charts for key metrics (bandwidth, client count, RF quality)
 - [ ] **DASH-04**: Dashboard auto-refreshes with live data
 
 ### Output — Metrics
@@ -190,9 +190,9 @@
 | CLI-02 | Phase 4 | Complete |
 | CLI-03 | Phase 4 | Complete |
 | CLI-04 | Phase 4 | Complete |
-| DASH-01 | Phase 4 | Pending |
-| DASH-02 | Phase 4 | Pending |
-| DASH-03 | Phase 4 | Pending |
+| DASH-01 | Phase 4 | Complete |
+| DASH-02 | Phase 4 | Complete |
+| DASH-03 | Phase 4 | Complete |
 | DASH-04 | Phase 4 | Pending |
 | OPS-02 | Phase 5 | Pending |
 | OPS-03 | Phase 5 | Pending |
