@@ -53,6 +53,16 @@ export const MetricsSchema = z.object({
   port: z.number().int().positive().default(9090),
 });
 
+export const IntelligenceSchema = z.object({
+  enabled: z.boolean().default(true),
+  model: z.string().default('claude-haiku-4-20250506'),
+  deep_model: z.string().default('claude-sonnet-4-5-20250929'),
+  max_turns: z.number().int().positive().default(10),
+  analysis_interval_ms: z.number().int().positive().default(900000),
+  anomaly_threshold: z.number().positive().default(2.5),
+  baseline_min_samples: z.number().int().positive().default(168),
+});
+
 export const SentinelConfigSchema = z.object({
   unifi: UnifiSchema.default({
     host: 'localhost',
@@ -87,6 +97,15 @@ export const SentinelConfigSchema = z.object({
     },
     comprehensive_interval_ms: 900000,
     event_buffer_size: 1000,
+  }),
+  intelligence: IntelligenceSchema.default({
+    enabled: true,
+    model: 'claude-haiku-4-20250506',
+    deep_model: 'claude-sonnet-4-5-20250929',
+    max_turns: 10,
+    analysis_interval_ms: 900000,
+    anomaly_threshold: 2.5,
+    baseline_min_samples: 168,
   }),
 });
 
