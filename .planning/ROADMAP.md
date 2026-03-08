@@ -30,12 +30,12 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Agent handles self-signed TLS certificates without crashing or requiring manual certificate trust
   4. SQLite database is created with WAL mode, write batching, configurable retention, and automatic downsampling of old data
   5. All configuration loads from a YAML file with sensible defaults, credentials come from environment variables, and structured logs emit at configurable levels
-**Plans:** 2/3 plans executed
+**Plans:** 3 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Project scaffolding, YAML config system, and structured logging
-- [ ] 01-02-PLAN.md — UniFi API client with auth, CSRF, auto-detection, and reconnection
-- [ ] 01-03-PLAN.md — SQLite persistence with WAL, batching, retention, and downsampling
+- [x] 01-01-PLAN.md — Project scaffolding, YAML config system, and structured logging
+- [x] 01-02-PLAN.md — UniFi API client with auth, CSRF, auto-detection, and reconnection
+- [x] 01-03-PLAN.md — SQLite persistence with WAL, batching, retention, and downsampling
 
 ### Phase 2: Data Pipeline
 **Goal**: Agent continuously collects all telemetry from UniFi devices and exposes it as Prometheus metrics for immediate Grafana value
@@ -47,12 +47,13 @@ Plans:
   3. Agent buffers events during brief WebSocket disconnections and processes them on reconnect
   4. Agent runs scheduled comprehensive analysis at configurable intervals (default 15 min)
   5. Prometheus /metrics endpoint exposes all collected telemetry with device name, type, site, and AP radio labels, ready for Grafana dashboards
-**Plans**: TBD
+**Plans:** 4 plans
 
 Plans:
-- [ ] 02-01: TBD
-- [ ] 02-02: TBD
-- [ ] 02-03: TBD
+- [ ] 02-01-PLAN.md — Collector types, Zod schemas, and core collectors (devices, clients, RF)
+- [ ] 02-02-PLAN.md — WebSocket listener with reconnection/buffering, event router, and tiered scheduler
+- [ ] 02-03-PLAN.md — Remaining collectors (alarms, DPI, rogue APs, network config, site health)
+- [ ] 02-04-PLAN.md — Prometheus metrics registry, HTTP /metrics server, and config extensions
 
 ### Phase 3: Intelligence
 **Goal**: Claude agent reasons over accumulated telemetry and baselines to produce specific, actionable recommendations with severity, confidence, and affected devices
@@ -108,8 +109,8 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 2/3 | In Progress|  |
-| 2. Data Pipeline | 0/3 | Not started | - |
+| 1. Foundation | 3/3 | Complete | 2026-03-08 |
+| 2. Data Pipeline | 0/4 | Not started | - |
 | 3. Intelligence | 0/3 | Not started | - |
 | 4. Interfaces | 0/3 | Not started | - |
 | 5. Hardening | 0/2 | Not started | - |
