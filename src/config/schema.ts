@@ -63,6 +63,12 @@ export const IntelligenceSchema = z.object({
   baseline_min_samples: z.number().int().positive().default(168),
 });
 
+export const ApiSchema = z.object({
+  enabled: z.boolean().default(true),
+  port: z.number().int().positive().default(3000),
+  host: z.string().default('127.0.0.1'),
+});
+
 export const SentinelConfigSchema = z.object({
   unifi: UnifiSchema.default({
     host: 'localhost',
@@ -106,6 +112,11 @@ export const SentinelConfigSchema = z.object({
     analysis_interval_ms: 900000,
     anomaly_threshold: 2.5,
     baseline_min_samples: 168,
+  }),
+  api: ApiSchema.default({
+    enabled: true,
+    port: 3000,
+    host: '127.0.0.1',
   }),
 });
 
