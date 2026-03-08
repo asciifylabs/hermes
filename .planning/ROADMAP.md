@@ -47,13 +47,14 @@ Plans:
   3. Agent buffers events during brief WebSocket disconnections and processes them on reconnect
   4. Agent runs scheduled comprehensive analysis at configurable intervals (default 15 min)
   5. Prometheus /metrics endpoint exposes all collected telemetry with device name, type, site, and AP radio labels, ready for Grafana dashboards
-**Plans:** 4 plans
+**Plans:** 5 plans
 
 Plans:
 - [ ] 02-01-PLAN.md — Collector types, Zod schemas, and core collectors (devices, clients, RF)
 - [ ] 02-02-PLAN.md — WebSocket listener with reconnection/buffering, event router, and tiered scheduler
 - [ ] 02-03-PLAN.md — Remaining collectors (alarms, DPI, rogue APs, network config, site health)
 - [ ] 02-04-PLAN.md — Prometheus metrics registry, HTTP /metrics server, and config extensions
+- [ ] 02-05-PLAN.md — Pipeline orchestrator wiring all subsystems into runnable agent entry point
 
 ### Phase 3: Intelligence
 **Goal**: Claude agent reasons over accumulated telemetry and baselines to produce specific, actionable recommendations with severity, confidence, and affected devices
@@ -110,7 +111,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 3/3 | Complete | 2026-03-08 |
-| 2. Data Pipeline | 0/4 | Not started | - |
+| 2. Data Pipeline | 0/5 | Not started | - |
 | 3. Intelligence | 0/3 | Not started | - |
 | 4. Interfaces | 0/3 | Not started | - |
 | 5. Hardening | 0/2 | Not started | - |
