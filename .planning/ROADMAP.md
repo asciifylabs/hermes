@@ -13,7 +13,7 @@ UniFi Sentinel builds from the network connection outward: first establish authe
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [ ] **Phase 1: Foundation** - Authenticated UniFi connectivity, SQLite persistence, YAML configuration, and project scaffolding
-- [ ] **Phase 2: Data Pipeline** - Telemetry collection across all device types, WebSocket real-time events, and Prometheus metrics export
+- [x] **Phase 2: Data Pipeline** - Telemetry collection across all device types, WebSocket real-time events, and Prometheus metrics export
 - [ ] **Phase 3: Intelligence** - Claude agent with tool-use analyzing telemetry, baseline profiling, anomaly detection, and actionable recommendations
 - [ ] **Phase 4: Interfaces** - REST API, CLI with natural language queries, and web dashboard for consuming status and recommendations
 - [ ] **Phase 5: Hardening** - Multi-site support, self-health monitoring, graceful degradation, and operational polish
@@ -111,7 +111,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 3/3 | Complete | 2026-03-08 |
-| 2. Data Pipeline | 3/5 | In Progress|  |
+| 2. Data Pipeline | 5/5 | Complete | 2026-03-08 |
 | 3. Intelligence | 0/3 | Not started | - |
 | 4. Interfaces | 0/3 | Not started | - |
 | 5. Hardening | 0/2 | Not started | - |
