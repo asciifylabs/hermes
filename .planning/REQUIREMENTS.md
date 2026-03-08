@@ -93,7 +93,7 @@
 
 - [x] **OPS-01**: All configuration via YAML file with sensible defaults
 - [ ] **OPS-02**: Support monitoring multiple UniFi sites from one Sentinel instance
-- [ ] **OPS-03**: Agent monitors its own health: memory, CPU, API error rates, Claude token usage
+- [x] **OPS-03**: Agent monitors its own health: memory, CPU, API error rates, Claude token usage
 - [ ] **OPS-04**: Agent continues monitoring if Claude API is unavailable (raw alerts only, queues for analysis)
 - [x] **OPS-05**: Credentials stored via environment variables, not in config file
 - [x] **OPS-06**: Structured logging with configurable levels
@@ -195,7 +195,7 @@
 | DASH-03 | Phase 4 | Complete |
 | DASH-04 | Phase 4 | Complete |
 | OPS-02 | Phase 5 | Pending |
-| OPS-03 | Phase 5 | Pending |
+| OPS-03 | Phase 5 | Complete |
 | OPS-04 | Phase 5 | Pending |
 
 **Coverage:**
