@@ -102,17 +102,18 @@ describe('createNetworkCollector', () => {
     expect(totalMetric!.value).toBe(0);
   });
 
-  it('skips invalid items and logs warning', async () => {
+  it('skips items with wrong field types and logs warning', async () => {
     const networks = [
       { name: 'Valid', vlan_enabled: false },
-      { not_valid: true, name: 123 }, // valid -- name is optional in schema
+      { name: 123 }, // invalid -- name must be string if present
+      { name: 'Also Valid' },
     ];
     const client = makeMockClient(networks);
     const logger = makeLogger();
     const collector = createNetworkCollector(logger);
     const result = await collector.collect(client, 'default');
 
-    // Both should parse since all fields are optional (except none required)
+    // name: 123 fails Zod string validation, so only 2 valid items
     expect(result.data).toHaveLength(2);
   });
 
