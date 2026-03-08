@@ -20,6 +20,9 @@
     "url": "https://github.com/asciifylabs/hermes/issues"
   },
   "homepage": "https://github.com/asciifylabs/hermes#readme",
+  "bin": {
+    "sentinel": "./src/cli/cli.ts"
+  },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.78.0",
     "@fastify/cors": "^11.2.0",
@@ -29,6 +32,7 @@
     "axios": "^1.13.6",
     "axios-cookiejar-support": "^6.0.5",
     "better-sqlite3": "^12.6.2",
+    "commander": "^14.0.3",
     "fastify": "^5.8.2",
     "fastify-type-provider-zod": "^6.1.0",
     "js-yaml": "^4.1.1",
