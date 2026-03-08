@@ -7,11 +7,11 @@
 
 ### Authentication
 
-- [ ] **AUTH-01**: Agent can authenticate to UDM/UDR via local REST API (cookie-based with CSRF tokens)
-- [ ] **AUTH-02**: Agent auto-detects controller type (UDM vs self-hosted) from connection endpoint
-- [ ] **AUTH-03**: Agent automatically refreshes expired sessions without manual intervention
-- [ ] **AUTH-04**: Agent reconnects gracefully after network interruptions or controller reboots
-- [ ] **AUTH-05**: Agent handles self-signed TLS certificates on local controllers
+- [x] **AUTH-01**: Agent can authenticate to UDM/UDR via local REST API (cookie-based with CSRF tokens)
+- [x] **AUTH-02**: Agent auto-detects controller type (UDM vs self-hosted) from connection endpoint
+- [x] **AUTH-03**: Agent automatically refreshes expired sessions without manual intervention
+- [x] **AUTH-04**: Agent reconnects gracefully after network interruptions or controller reboots
+- [x] **AUTH-05**: Agent handles self-signed TLS certificates on local controllers
 
 ### Data Collection
 
@@ -137,11 +137,11 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| AUTH-01 | Phase 1 | Pending |
-| AUTH-02 | Phase 1 | Pending |
-| AUTH-03 | Phase 1 | Pending |
-| AUTH-04 | Phase 1 | Pending |
-| AUTH-05 | Phase 1 | Pending |
+| AUTH-01 | Phase 1 | Complete |
+| AUTH-02 | Phase 1 | Complete |
+| AUTH-03 | Phase 1 | Complete |
+| AUTH-04 | Phase 1 | Complete |
+| AUTH-05 | Phase 1 | Complete |
 | PERS-01 | Phase 1 | Pending |
 | PERS-02 | Phase 1 | Pending |
 | PERS-03 | Phase 1 | Pending |

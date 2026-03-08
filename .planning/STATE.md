@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2026-03-08)
 ## Current Position
 
 Phase: 1 of 5 (Foundation)
-Plan: 1 of 3 in current phase
+Plan: 2 of 3 in current phase
 Status: Executing
-Last activity: 2026-03-08 -- Completed 01-01 (Project scaffolding, config, logging)
+Last activity: 2026-03-08 -- Completed 01-02 (UniFi API client with auth, detection, reconnection)
 
-Progress: [█░░░░░░░░░] 7%
+Progress: [██░░░░░░░░] 13%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 1
+- Total plans completed: 2
 - Average duration: 4 min
-- Total execution time: 0.07 hours
+- Total execution time: 0.12 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01-foundation | 1/3 | 4 min | 4 min |
+| 01-foundation | 2/3 | 7 min | 4 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (4 min)
-- Trend: baseline
+- Last 5 plans: 01-01 (4 min), 01-02 (3 min)
+- Trend: stable
 
 *Updated after each plan completion*
 
@@ -47,6 +47,9 @@ Recent decisions affecting current work:
 - [01-01]: Zod v4 requires explicit nested defaults (not empty object defaults like v3)
 - [01-01]: unifi.host defaults to 'localhost' to allow schema to parse with all defaults
 - [01-01]: createLogger accepts optional dest stream parameter for testability
+- [01-02]: Zod schemas use .passthrough() for defensive parsing of undocumented UniFi API
+- [01-02]: UnifiClient as plain object factory (not class) with closured state
+- [01-02]: connect() takes ConnectOptions for configurable retry behavior in tests
 
 ### Pending Todos
 
@@ -60,5 +63,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-03-08
-Stopped at: Completed 01-01-PLAN.md
+Stopped at: Completed 01-02-PLAN.md
 Resume file: None
