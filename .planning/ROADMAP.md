@@ -66,12 +66,12 @@ Plans:
   3. Agent sends delta-only payloads and uses prompt caching for static context to manage API costs
   4. Agent tracks past recommendations with timestamps, deduplicates them, and tracks whether they were acted on
   5. Agent tracks network topology changes and anomaly history with resolution status to suppress known issues
-**Plans**: TBD
+**Plans:** 3 plans
 
 Plans:
-- [ ] 03-01: TBD
-- [ ] 03-02: TBD
-- [ ] 03-03: TBD
+- [ ] 03-01-PLAN.md — Baseline engine, anomaly detector, and topology tracker
+- [ ] 03-02-PLAN.md — Claude tool definitions (betaZodTool) and SQLite query handlers
+- [ ] 03-03-PLAN.md — Agent orchestrator with delta computation, prompt caching, and recommendation storage
 
 ### Phase 4: Interfaces
 **Goal**: Users can consume network status and recommendations through REST API, CLI, and web dashboard
