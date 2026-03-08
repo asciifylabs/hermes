@@ -27,6 +27,7 @@ export const UnifiSchema = z.object({
   host: z.string().default('localhost'),
   port: z.number().int().positive().optional(),
   site: z.string().default('default'),
+  sites: z.array(z.string()).optional(),
   verify_ssl: z.boolean().default(false),
 });
 
@@ -121,3 +122,15 @@ export const SentinelConfigSchema = z.object({
 });
 
 export type SentinelConfig = z.infer<typeof SentinelConfigSchema>;
+
+/**
+ * Resolve the effective list of UniFi sites to monitor.
+ * If `config.unifi.sites` is defined and non-empty, use it.
+ * Otherwise fall back to the single `config.unifi.site` value.
+ */
+export function getEffectiveSites(config: SentinelConfig): string[] {
+  if (config.unifi.sites && config.unifi.sites.length > 0) {
+    return config.unifi.sites;
+  }
+  return [config.unifi.site];
+}
