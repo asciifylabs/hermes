@@ -71,10 +71,10 @@
 
 ### Output — CLI
 
-- [ ] **CLI-01**: CLI displays current network status overview
-- [ ] **CLI-02**: CLI allows natural language queries to the Claude agent ("why is the bedroom AP slow?")
-- [ ] **CLI-03**: CLI shows active recommendations and their status
-- [ ] **CLI-04**: CLI supports viewing historical data and trends
+- [x] **CLI-01**: CLI displays current network status overview
+- [x] **CLI-02**: CLI allows natural language queries to the Claude agent ("why is the bedroom AP slow?")
+- [x] **CLI-03**: CLI shows active recommendations and their status
+- [x] **CLI-04**: CLI supports viewing historical data and trends
 
 ### Output — Web Dashboard
 
@@ -186,10 +186,10 @@
 | API-03 | Phase 4 | Complete |
 | API-04 | Phase 4 | Pending |
 | API-05 | Phase 4 | Complete |
-| CLI-01 | Phase 4 | Pending |
-| CLI-02 | Phase 4 | Pending |
-| CLI-03 | Phase 4 | Pending |
-| CLI-04 | Phase 4 | Pending |
+| CLI-01 | Phase 4 | Complete |
+| CLI-02 | Phase 4 | Complete |
+| CLI-03 | Phase 4 | Complete |
+| CLI-04 | Phase 4 | Complete |
 | DASH-01 | Phase 4 | Pending |
 | DASH-02 | Phase 4 | Pending |
 | DASH-03 | Phase 4 | Pending |
