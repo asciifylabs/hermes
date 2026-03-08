@@ -55,11 +55,11 @@
 
 ### Persistence
 
-- [ ] **PERS-01**: All telemetry stored in SQLite with WAL mode enabled
-- [ ] **PERS-02**: Agent memory (baselines, recommendations, anomalies) persisted in SQLite
-- [ ] **PERS-03**: Configurable data retention periods per data type
-- [ ] **PERS-04**: Automatic downsampling of old telemetry data (5-min → hourly → daily aggregates)
-- [ ] **PERS-05**: Write batching to minimize disk I/O on SD card / SSD
+- [x] **PERS-01**: All telemetry stored in SQLite with WAL mode enabled
+- [x] **PERS-02**: Agent memory (baselines, recommendations, anomalies) persisted in SQLite
+- [x] **PERS-03**: Configurable data retention periods per data type
+- [x] **PERS-04**: Automatic downsampling of old telemetry data (5-min → hourly → daily aggregates)
+- [x] **PERS-05**: Write batching to minimize disk I/O on SD card / SSD
 
 ### Output — REST API
 
@@ -142,11 +142,11 @@
 | AUTH-03 | Phase 1 | Complete |
 | AUTH-04 | Phase 1 | Complete |
 | AUTH-05 | Phase 1 | Complete |
-| PERS-01 | Phase 1 | Pending |
-| PERS-02 | Phase 1 | Pending |
-| PERS-03 | Phase 1 | Pending |
-| PERS-04 | Phase 1 | Pending |
-| PERS-05 | Phase 1 | Pending |
+| PERS-01 | Phase 1 | Complete |
+| PERS-02 | Phase 1 | Complete |
+| PERS-03 | Phase 1 | Complete |
+| PERS-04 | Phase 1 | Complete |
+| PERS-05 | Phase 1 | Complete |
 | OPS-01 | Phase 1 | Complete |
 | OPS-05 | Phase 1 | Complete |
 | OPS-06 | Phase 1 | Complete |
