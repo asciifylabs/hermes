@@ -85,9 +85,9 @@
 
 ### Output — Metrics
 
-- [ ] **METR-01**: Prometheus-compatible metrics endpoint (/metrics) exposing all collected telemetry
-- [ ] **METR-02**: Metrics include device health, client counts, RF quality, bandwidth, and alert counts
-- [ ] **METR-03**: Custom metric labels for device name, type, site, and AP radio
+- [x] **METR-01**: Prometheus-compatible metrics endpoint (/metrics) exposing all collected telemetry
+- [x] **METR-02**: Metrics include device health, client counts, RF quality, bandwidth, and alert counts
+- [x] **METR-03**: Custom metric labels for device name, type, site, and AP radio
 
 ### Operations
 
@@ -164,9 +164,9 @@
 | RT-03 | Phase 2 | Complete |
 | RT-04 | Phase 2 | Complete |
 | RT-05 | Phase 2 | Complete |
-| METR-01 | Phase 2 | Pending |
-| METR-02 | Phase 2 | Pending |
-| METR-03 | Phase 2 | Pending |
+| METR-01 | Phase 2 | Complete |
+| METR-02 | Phase 2 | Complete |
+| METR-03 | Phase 2 | Complete |
 | BASE-01 | Phase 3 | Pending |
 | BASE-02 | Phase 3 | Pending |
 | BASE-03 | Phase 3 | Pending |

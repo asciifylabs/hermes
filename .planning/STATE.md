@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: in-progress
-stopped_at: Completed 02-02-PLAN.md
-last_updated: "2026-03-08T13:31:19Z"
+status: executing
+stopped_at: Completed 02-04-PLAN.md
+last_updated: "2026-03-08T13:37:50.280Z"
 last_activity: 2026-03-08 -- Completed 02-02 (Real-time events and scheduler)
 progress:
   total_phases: 5
   completed_phases: 1
   total_plans: 8
-  completed_plans: 5
-  percent: 63
+  completed_plans: 6
+  percent: 75
 ---
 
 # Project State
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-03-08)
 ## Current Position
 
 Phase: 2 of 5 (Data Pipeline)
-Plan: 2 of 5 in current phase
+Plan: 4 of 5 in current phase
 Status: In Progress
-Last activity: 2026-03-08 -- Completed 02-02 (Real-time events and scheduler)
+Last activity: 2026-03-08 -- Completed 02-04 (Prometheus metrics)
 
-Progress: [██████░░░░] 63%
+Progress: [████████░░] 75%
 
 ## Performance Metrics
 
@@ -53,6 +53,7 @@ Progress: [██████░░░░] 63%
 | Phase 01-foundation P03 | 4 min | 2 tasks | 10 files |
 | Phase 02-data-pipeline P01 | 3 min | 2 tasks | 11 files |
 | Phase 02-data-pipeline P02 | 5 min | 3 tasks | 11 files |
+| Phase 02-data-pipeline P04 | 3 min | 3 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -79,6 +80,9 @@ Recent decisions affecting current work:
 - [Phase 02-02]: refreshAuth callback called before every reconnect to avoid stale cookie pitfall
 - [Phase 02-02]: EventRouter uses onCritical() to bulk-register handler for all critical event keys
 - [Phase 02-02]: Scheduler fires collectors immediately on start with fire-and-forget pattern
+- [Phase 02-04]: Custom prom-client Registry (not global default) per research anti-pattern guidance
+- [Phase 02-04]: All UniFi metrics use Gauge (not Counter) since values are set from poll snapshots
+- [Phase 02-04]: Collection intervals tiered: fast (30s), medium (2min), slow (5min), rare (15min)
 
 ### Pending Todos
 
@@ -91,6 +95,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-08T13:31:19Z
-Stopped at: Completed 02-02-PLAN.md
+Last session: 2026-03-08T13:37:50.279Z
+Stopped at: Completed 02-04-PLAN.md
 Resume file: None
