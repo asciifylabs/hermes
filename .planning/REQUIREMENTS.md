@@ -66,7 +66,7 @@
 - [x] **API-01**: REST API exposes current network status and device health
 - [x] **API-02**: REST API exposes active recommendations with severity and details
 - [x] **API-03**: REST API exposes historical telemetry data with time-range queries
-- [ ] **API-04**: REST API supports webhook registration for pushing alerts to external services
+- [x] **API-04**: REST API supports webhook registration for pushing alerts to external services
 - [x] **API-05**: REST API documented with OpenAPI/Swagger specification
 
 ### Output — CLI
@@ -81,7 +81,7 @@
 - [x] **DASH-01**: Dashboard shows real-time network topology and device health
 - [x] **DASH-02**: Dashboard displays active recommendations with severity indicators
 - [x] **DASH-03**: Dashboard shows historical charts for key metrics (bandwidth, client count, RF quality)
-- [ ] **DASH-04**: Dashboard auto-refreshes with live data
+- [x] **DASH-04**: Dashboard auto-refreshes with live data
 
 ### Output — Metrics
 
@@ -184,7 +184,7 @@
 | API-01 | Phase 4 | Complete |
 | API-02 | Phase 4 | Complete |
 | API-03 | Phase 4 | Complete |
-| API-04 | Phase 4 | Pending |
+| API-04 | Phase 4 | Complete |
 | API-05 | Phase 4 | Complete |
 | CLI-01 | Phase 4 | Complete |
 | CLI-02 | Phase 4 | Complete |
@@ -193,7 +193,7 @@
 | DASH-01 | Phase 4 | Complete |
 | DASH-02 | Phase 4 | Complete |
 | DASH-03 | Phase 4 | Complete |
-| DASH-04 | Phase 4 | Pending |
+| DASH-04 | Phase 4 | Complete |
 | OPS-02 | Phase 5 | Pending |
 | OPS-03 | Phase 5 | Pending |
 | OPS-04 | Phase 5 | Pending |
