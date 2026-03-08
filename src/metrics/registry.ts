@@ -1,4 +1,4 @@
-import { Registry, Gauge } from 'prom-client';
+import { Registry, Gauge, Counter, collectDefaultMetrics } from 'prom-client';
 
 const DEVICE_LABELS = ['device_name', 'device_mac', 'device_type', 'site'] as const;
 const RADIO_LABELS = ['device_name', 'device_mac', 'device_type', 'site', 'radio'] as const;
@@ -46,8 +46,20 @@ export interface SentinelMetrics {
   unifi_site_uptime_seconds: Gauge;
 }
 
-export function createMetricsRegistry(): { registry: Registry; metrics: SentinelMetrics } {
+export interface SentinelHealthMetrics {
+  sentinel_api_errors_total: Counter;
+  sentinel_claude_tokens_total: Counter;
+  sentinel_claude_requests_total: Counter;
+  sentinel_collector_duration_seconds: Gauge;
+  sentinel_up: Gauge;
+  sentinel_analysis_queue_size: Gauge;
+}
+
+export function createMetricsRegistry(): { registry: Registry; metrics: SentinelMetrics; health: SentinelHealthMetrics } {
   const registry = new Registry();
+
+  // Collect Node.js process metrics (CPU, memory, event loop, etc.)
+  collectDefaultMetrics({ register: registry });
 
   const metrics: SentinelMetrics = {
     // Device metrics
@@ -171,5 +183,46 @@ export function createMetricsRegistry(): { registry: Registry; metrics: Sentinel
     }),
   };
 
-  return { registry, metrics };
+  // Sentinel health metrics
+  const health: SentinelHealthMetrics = {
+    sentinel_api_errors_total: new Counter({
+      name: 'sentinel_api_errors_total',
+      help: 'Total API errors by site and error type',
+      labelNames: ['site', 'error_type'],
+      registers: [registry],
+    }),
+    sentinel_claude_tokens_total: new Counter({
+      name: 'sentinel_claude_tokens_total',
+      help: 'Total Claude API tokens consumed by type',
+      labelNames: ['type'],
+      registers: [registry],
+    }),
+    sentinel_claude_requests_total: new Counter({
+      name: 'sentinel_claude_requests_total',
+      help: 'Total Claude API requests by status',
+      labelNames: ['status'],
+      registers: [registry],
+    }),
+    sentinel_collector_duration_seconds: new Gauge({
+      name: 'sentinel_collector_duration_seconds',
+      help: 'Duration of collector execution in seconds',
+      labelNames: ['collector', 'site'],
+      registers: [registry],
+    }),
+    sentinel_up: new Gauge({
+      name: 'sentinel_up',
+      help: 'Whether Sentinel is up and running (1=up)',
+      registers: [registry],
+    }),
+    sentinel_analysis_queue_size: new Gauge({
+      name: 'sentinel_analysis_queue_size',
+      help: 'Current size of the analysis queue',
+      registers: [registry],
+    }),
+  };
+
+  // Set sentinel_up to 1 immediately
+  health.sentinel_up.set(1);
+
+  return { registry, metrics, health };
 }
