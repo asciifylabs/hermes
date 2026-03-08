@@ -63,13 +63,19 @@ function seedTelemetryHourly(db: Database.Database): void {
   stmt.run('aa:bb:cc:dd:ee:02', 'tx_bytes', hour, 3000000.0, 500000.0, 6000000.0, 12);
 }
 
+function currentHourOfWeek(): number {
+  const now = new Date();
+  return now.getUTCDay() * 24 + now.getUTCHours();
+}
+
 function seedBaselines(db: Database.Database): void {
   const stmt = db.prepare(
     'INSERT INTO baselines (device_mac, metric, hour_of_week, avg_value, stddev, sample_count, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
   );
-  stmt.run('aa:bb:cc:dd:ee:01', 'channel_utilization', 36, 30.0, 5.0, 200, '2026-03-07T12:00:00Z');
-  stmt.run('aa:bb:cc:dd:ee:01', 'satisfaction', 36, 95.0, 2.0, 200, '2026-03-07T12:00:00Z');
-  stmt.run('aa:bb:cc:dd:ee:02', 'channel_utilization', 36, 40.0, 8.0, 150, '2026-03-07T12:00:00Z');
+  const how = currentHourOfWeek();
+  stmt.run('aa:bb:cc:dd:ee:01', 'channel_utilization', how, 30.0, 5.0, 200, '2026-03-07T12:00:00Z');
+  stmt.run('aa:bb:cc:dd:ee:01', 'satisfaction', how, 95.0, 2.0, 200, '2026-03-07T12:00:00Z');
+  stmt.run('aa:bb:cc:dd:ee:02', 'channel_utilization', how, 40.0, 8.0, 150, '2026-03-07T12:00:00Z');
 }
 
 function seedAnomalies(db: Database.Database): void {
@@ -227,7 +233,7 @@ describe('createToolHandlers', () => {
     });
 
     it('filters by hour_of_week', () => {
-      const result = handlers.queryBaselines({ hour_of_week: 36 });
+      const result = handlers.queryBaselines({ hour_of_week: currentHourOfWeek() });
       expect(result).toHaveLength(3);
     });
   });
