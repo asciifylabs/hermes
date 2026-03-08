@@ -19,6 +19,10 @@ import { createEventRouter } from '../websocket/event-router.js';
 import { EventBuffer } from '../websocket/event-buffer.js';
 import { createWebSocketListener, type WebSocketListener } from '../websocket/listener.js';
 import type { UnifiEvent } from '../websocket/types.js';
+import { createCircuitBreaker } from '../intelligence/circuit-breaker.js';
+import { createAnalysisQueue } from '../intelligence/analysis-queue.js';
+import { createDegradedAnalysis, type DegradedAnalysis } from './degraded-analysis.js';
+import { createAgent, type Agent } from '../intelligence/agent.js';
 
 export interface Pipeline {
   start(): Promise<void>;
@@ -48,6 +52,7 @@ export function createPipeline(config: SentinelConfig, logger?: pino.Logger): Pi
 
   const sitePipelines: SitePipeline[] = [];
   let metricsServer: MetricsServer | null = null;
+  let degradedAnalysis: DegradedAnalysis | null = null;
 
   /**
    * Create collectors, scheduler, event router, event buffer, and WebSocket listener
@@ -132,7 +137,46 @@ export function createPipeline(config: SentinelConfig, logger?: pino.Logger): Pi
       metricsServer = await createMetricsServer(registry, config.metrics.port, log);
     }
 
-    // 3. Create per-site pipelines
+    // 3. Set up intelligence with circuit breaker (if configured)
+    if (config.intelligence && process.env.ANTHROPIC_API_KEY) {
+      try {
+        const db = (await import('better-sqlite3')).default(config.db?.path ?? 'sentinel.db');
+        const { createTables } = await import('../db/schema.js');
+        createTables(db);
+
+        const agent = createAgent(db, config as Parameters<typeof createAgent>[1], log, {
+          onTokenUsage: (usage) => {
+            health.sentinel_claude_tokens_total.inc({ type: 'input' }, usage.input_tokens);
+            health.sentinel_claude_tokens_total.inc({ type: 'output' }, usage.output_tokens);
+            health.sentinel_claude_tokens_total.inc({ type: 'cache_read' }, usage.cache_read_tokens);
+            health.sentinel_claude_tokens_total.inc({ type: 'cache_creation' }, usage.cache_creation_tokens);
+          },
+          onAnalysisComplete: (status) => {
+            health.sentinel_claude_requests_total.inc({ status });
+          },
+        });
+
+        const circuitBreaker = createCircuitBreaker({
+          failureThreshold: 3,
+          resetTimeoutMs: 60_000,
+        });
+
+        const analysisQueue = createAnalysisQueue(db);
+
+        degradedAnalysis = createDegradedAnalysis({
+          circuitBreaker,
+          analysisQueue,
+          analyze: (analysisType) => agent.analyze(analysisType as Parameters<typeof agent.analyze>[0]),
+          health,
+        });
+
+        pipelineLog.info('intelligence layer initialized with circuit breaker');
+      } catch (err) {
+        pipelineLog.warn({ err }, 'intelligence layer not available, running without analysis');
+      }
+    }
+
+    // 4. Create per-site pipelines
     const sites = getEffectiveSites(config);
     for (const site of sites) {
       const sp = createSitePipeline(client, site, updater);

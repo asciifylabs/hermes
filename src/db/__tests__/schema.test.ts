@@ -29,7 +29,7 @@ describe('createTables', () => {
     db = initDatabase(dbPath);
   }
 
-  it('creates all 7 tables', () => {
+  it('creates all 10 tables', () => {
     setup();
     createTables(db);
 
@@ -39,6 +39,7 @@ describe('createTables', () => {
 
     const tableNames = tables.map(t => t.name).sort();
     expect(tableNames).toEqual([
+      'analysis_queue',
       'anomalies',
       'baselines',
       'devices',
@@ -46,6 +47,8 @@ describe('createTables', () => {
       'telemetry_daily',
       'telemetry_hourly',
       'telemetry_raw',
+      'webhook_deliveries',
+      'webhooks',
     ]);
   });
 

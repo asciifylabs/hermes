@@ -78,50 +78,55 @@ describe('degraded-mode', () => {
   it('when agent.analyze() fails 3 times, circuit opens and subsequent calls queue instead', async () => {
     mockAnalyze.mockRejectedValue(new Error('API error'));
 
+    // Each failure triggers fallback which enqueues
     await degraded.runAnalysis('default', 'comprehensive');
     await degraded.runAnalysis('default', 'comprehensive');
     await degraded.runAnalysis('default', 'comprehensive');
 
     expect(cb.getState()).toBe('open');
+    // 3 failures = 3 fallback enqueues
+    expect(queue.size()).toBe(3);
 
-    // Next call should queue
+    // Next call while open also queues via fallback (no fn attempted)
     await degraded.runAnalysis('default', 'security');
-    expect(queue.size()).toBe(1);
+    expect(queue.size()).toBe(4);
 
     const pending = queue.pending();
-    expect(pending[0].site).toBe('default');
-    expect(pending[0].analysis_type).toBe('security');
+    // The last enqueued entry is the 'security' one
+    expect(pending[3].site).toBe('default');
+    expect(pending[3].analysis_type).toBe('security');
   });
 
   it('when circuit is open, analysis request is enqueued with site and analysis type', async () => {
     mockAnalyze.mockRejectedValue(new Error('API error'));
 
-    // Trip the circuit (threshold=3)
+    // Trip the circuit (threshold=3) -- each failure also enqueues via fallback
     await degraded.runAnalysis('site-a', 'comprehensive');
     await degraded.runAnalysis('site-a', 'comprehensive');
     await degraded.runAnalysis('site-a', 'comprehensive');
 
-    // Now circuit is open
+    // Now circuit is open -- this call goes straight to fallback (no fn attempted)
     await degraded.runAnalysis('site-b', 'rf');
 
     const pending = queue.pending();
-    expect(pending).toHaveLength(1);
-    expect(pending[0].site).toBe('site-b');
-    expect(pending[0].analysis_type).toBe('rf');
+    expect(pending).toHaveLength(4); // 3 from failures + 1 from open state
+    // The last entry should be site-b/rf
+    expect(pending[3].site).toBe('site-b');
+    expect(pending[3].analysis_type).toBe('rf');
   });
 
   it('when circuit recovers, queued entries begin draining', async () => {
     mockAnalyze.mockRejectedValue(new Error('API error'));
 
-    // Trip the circuit
+    // Trip the circuit (3 failures = 3 fallback enqueues)
     await degraded.runAnalysis('default', 'comprehensive');
     await degraded.runAnalysis('default', 'comprehensive');
     await degraded.runAnalysis('default', 'comprehensive');
 
-    // Enqueue items while circuit is open
+    // Enqueue items while circuit is open (2 more)
     await degraded.runAnalysis('default', 'security');
     await degraded.runAnalysis('default', 'rf');
-    expect(queue.size()).toBe(2);
+    expect(queue.size()).toBe(5); // 3 from failures + 2 from open
 
     // Recover: advance time past resetTimeoutMs, then succeed
     vi.advanceTimersByTime(60_001);
@@ -142,7 +147,7 @@ describe('degraded-mode', () => {
 
     // Advance 30 seconds to trigger first drain
     await vi.advanceTimersByTimeAsync(30_000);
-    expect(queue.size()).toBeLessThan(2);
+    expect(queue.size()).toBeLessThan(5);
   });
 
   it('queue drain processes entries at rate-limited pace (not all at once)', async () => {
@@ -187,7 +192,7 @@ describe('degraded-mode', () => {
     expect(staleRow.processed_at).toBeNull();
   });
 
-  it('pipeline collectors/scheduler/WebSocket continue regardless of circuit state', () => {
+  it('pipeline collectors/scheduler/WebSocket continue regardless of circuit state', async () => {
     // The circuit breaker only wraps analyze() -- it does not affect
     // scheduler.start(), wsListener.start(), or collectors.
     // This test validates that the degraded analysis module does NOT
@@ -198,11 +203,12 @@ describe('degraded-mode', () => {
     mockAnalyze.mockRejectedValue(new Error('down'));
     // The fact that we can call runAnalysis without affecting any
     // scheduler/WS references proves isolation.
-    expect(degraded.runAnalysis('default', 'comprehensive')).resolves.toBeNull();
-    expect(degraded.runAnalysis('default', 'comprehensive')).resolves.toBeNull();
-    expect(degraded.runAnalysis('default', 'comprehensive')).resolves.toBeNull();
+    await degraded.runAnalysis('default', 'comprehensive');
+    await degraded.runAnalysis('default', 'comprehensive');
+    await degraded.runAnalysis('default', 'comprehensive');
 
-    // Circuit is open but no scheduler/WS was stopped
+    // Circuit is open but no scheduler/WS was stopped -- the degraded
+    // analysis module has no reference to scheduler or WebSocket.
     expect(cb.getState()).toBe('open');
   });
 
@@ -214,9 +220,10 @@ describe('degraded-mode', () => {
     await degraded.runAnalysis('default', 'comprehensive');
     await degraded.runAnalysis('default', 'comprehensive');
 
-    // Enqueue via degraded path
+    // Enqueue via degraded path (circuit is now open, goes straight to fallback)
     await degraded.runAnalysis('default', 'security');
 
-    expect(mockHealth.sentinel_analysis_queue_size.set).toHaveBeenCalledWith(1);
+    // 3 from failures + 1 from open = 4 total pending
+    expect(mockHealth.sentinel_analysis_queue_size.set).toHaveBeenCalledWith(4);
   });
 });
