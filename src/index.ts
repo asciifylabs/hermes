@@ -1,5 +1,6 @@
 import pino from 'pino';
 import { loadConfig } from './config/loader.js';
+import { getEffectiveSites } from './config/schema.js';
 import { createPipeline } from './pipeline/pipeline.js';
 
 export async function main(): Promise<void> {
@@ -18,7 +19,7 @@ export async function main(): Promise<void> {
   process.on('SIGTERM', shutdown);
 
   await pipeline.start();
-  logger.info({ metricsPort: pipeline.status.metricsPort }, 'UniFi Sentinel started');
+  logger.info({ sites: getEffectiveSites(config), metricsPort: pipeline.status.metricsPort }, 'UniFi Sentinel started');
 }
 
 main().catch((err) => {

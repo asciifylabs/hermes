@@ -1,5 +1,6 @@
 import pino from 'pino';
 import type { SentinelConfig } from '../config/schema.js';
+import { getEffectiveSites } from '../config/schema.js';
 import type { Collector, CollectorResult } from '../collectors/types.js';
 import { createUnifiClient } from '../unifi/client.js';
 import { createMetricsRegistry } from '../metrics/registry.js';
@@ -25,6 +26,11 @@ export interface Pipeline {
   readonly status: { scheduler: boolean; websocket: boolean; metricsPort: number };
 }
 
+interface SitePipeline {
+  scheduler: Scheduler;
+  wsListener: WebSocketListener;
+}
+
 /**
  * Override a collector's intervalMs with a config-driven value.
  */
@@ -40,16 +46,85 @@ export function createPipeline(config: SentinelConfig, logger?: pino.Logger): Pi
   const log = logger ?? pino({ level: 'silent' });
   const pipelineLog = log.child({ component: 'pipeline' });
 
-  let scheduler: Scheduler | null = null;
-  let wsListener: WebSocketListener | null = null;
+  const sitePipelines: SitePipeline[] = [];
   let metricsServer: MetricsServer | null = null;
 
+  /**
+   * Create collectors, scheduler, event router, event buffer, and WebSocket listener
+   * for a single site. Returns the scheduler and WebSocket listener for lifecycle management.
+   */
+  function createSitePipeline(
+    client: ReturnType<typeof createUnifiClient>,
+    site: string,
+    updater: ReturnType<typeof createMetricsUpdater>,
+  ): SitePipeline {
+    const siteLog = log.child({ site });
+
+    // Instantiate all 8 collectors with config-driven intervals
+    const intervals = config.collection.intervals;
+    const collectors: Collector[] = [
+      withInterval(createDeviceCollector(siteLog), intervals.fast_ms),
+      withInterval(createClientCollector(siteLog), intervals.fast_ms),
+      withInterval(createRfCollector(siteLog), intervals.medium_ms),
+      withInterval(createHealthCollector(siteLog), intervals.medium_ms),
+      withInterval(createAlarmCollector(siteLog), intervals.slow_ms),
+      withInterval(createDpiCollector(siteLog), intervals.slow_ms),
+      withInterval(createNetworkCollector(siteLog), intervals.slow_ms),
+      withInterval(createRogueCollector(siteLog), intervals.rare_ms),
+    ];
+
+    // Create scheduler with onResult wired to updater
+    const scheduler = createScheduler({
+      collectors,
+      client,
+      site,
+      onResult: (name: string, result: CollectorResult) => {
+        updater.update(result.metrics);
+        pipelineLog.debug(
+          { collector: name, site, metricCount: result.metrics.length },
+          'collection complete',
+        );
+      },
+      logger: siteLog,
+    });
+
+    // Create event router with onCritical -> scheduler.runAll()
+    const router = createEventRouter(siteLog);
+    router.onCritical((event: UnifiEvent) => {
+      pipelineLog.info({ key: event.key, site }, 'critical event, triggering immediate collection');
+      scheduler.runAll();
+    });
+
+    // Create event buffer
+    const eventBuffer = new EventBuffer<UnifiEvent>(config.collection.event_buffer_size);
+
+    // Create WebSocket listener
+    const port = client.profile?.port ?? 443;
+    const apiPrefix = client.profile?.apiPrefix ?? '';
+    const wsListener = createWebSocketListener({
+      host: config.unifi.host,
+      port,
+      apiPrefix,
+      site,
+      cookieJar: (client.axios.defaults as { jar?: unknown }).jar as import('tough-cookie').CookieJar,
+      verifySsl: config.unifi.verify_ssl,
+      eventRouter: router,
+      eventBuffer,
+      refreshAuth: async () => {
+        await client.get(`/api/s/${site}/stat/health`);
+      },
+      logger: siteLog,
+    });
+
+    return { scheduler, wsListener };
+  }
+
   async function start(): Promise<void> {
-    // 1. Create UniFi client and connect
+    // 1. Create UniFi client and connect (shared across all sites)
     const client = createUnifiClient(config, log);
     await client.connect();
 
-    // 2. Create metrics registry, updater, and optionally server
+    // 2. Create metrics registry, updater, and optionally server (shared)
     const { registry, metrics } = createMetricsRegistry();
     const updater = createMetricsUpdater(metrics, log);
 
@@ -57,76 +132,30 @@ export function createPipeline(config: SentinelConfig, logger?: pino.Logger): Pi
       metricsServer = await createMetricsServer(registry, config.metrics.port, log);
     }
 
-    // 3. Instantiate all 8 collectors with config-driven intervals
-    const intervals = config.collection.intervals;
-    const collectors: Collector[] = [
-      withInterval(createDeviceCollector(log), intervals.fast_ms),
-      withInterval(createClientCollector(log), intervals.fast_ms),
-      withInterval(createRfCollector(log), intervals.medium_ms),
-      withInterval(createHealthCollector(log), intervals.medium_ms),
-      withInterval(createAlarmCollector(log), intervals.slow_ms),
-      withInterval(createDpiCollector(log), intervals.slow_ms),
-      withInterval(createNetworkCollector(log), intervals.slow_ms),
-      withInterval(createRogueCollector(log), intervals.rare_ms),
-    ];
+    // 3. Create per-site pipelines
+    const sites = getEffectiveSites(config);
+    for (const site of sites) {
+      const sp = createSitePipeline(client, site, updater);
+      sitePipelines.push(sp);
 
-    // 4. Create scheduler with onResult wired to updater
-    scheduler = createScheduler({
-      collectors,
-      client,
-      site: config.unifi.site,
-      onResult: (name: string, result: CollectorResult) => {
-        updater.update(result.metrics);
-        pipelineLog.debug(
-          { collector: name, metricCount: result.metrics.length },
-          'collection complete',
-        );
-      },
-      logger: log,
-    });
-
-    // 5. Create event router with onCritical -> scheduler.runAll()
-    const router = createEventRouter(log);
-    router.onCritical((event: UnifiEvent) => {
-      pipelineLog.info({ key: event.key }, 'critical event, triggering immediate collection');
-      scheduler!.runAll();
-    });
-
-    // 6. Create event buffer
-    const eventBuffer = new EventBuffer<UnifiEvent>(config.collection.event_buffer_size);
-
-    // 7. Create WebSocket listener
-    const port = client.profile?.port ?? 443;
-    const apiPrefix = client.profile?.apiPrefix ?? '';
-    wsListener = createWebSocketListener({
-      host: config.unifi.host,
-      port,
-      apiPrefix,
-      site: config.unifi.site,
-      cookieJar: (client.axios.defaults as { jar?: unknown }).jar as import('tough-cookie').CookieJar,
-      verifySsl: config.unifi.verify_ssl,
-      eventRouter: router,
-      eventBuffer,
-      refreshAuth: async () => {
-        await client.get(`/api/s/${config.unifi.site}/stat/health`);
-      },
-      logger: log,
-    });
-
-    // 8. Start scheduler and WebSocket listener
-    scheduler.start();
-    wsListener.start();
+      // Start scheduler and WebSocket listener for this site
+      sp.scheduler.start();
+      sp.wsListener.start();
+    }
 
     pipelineLog.info(
-      { metricsPort: metricsServer?.port ?? 0 },
+      { sites, metricsPort: metricsServer?.port ?? 0 },
       'pipeline started',
     );
   }
 
   async function stop(): Promise<void> {
-    // Shutdown in reverse order
-    wsListener?.stop();
-    scheduler?.stop();
+    // Shutdown all site pipelines in reverse order
+    for (const sp of sitePipelines) {
+      sp.wsListener.stop();
+      sp.scheduler.stop();
+    }
+
     if (metricsServer) {
       await metricsServer.close();
     }
@@ -139,8 +168,8 @@ export function createPipeline(config: SentinelConfig, logger?: pino.Logger): Pi
     stop,
     get status() {
       return {
-        scheduler: scheduler?.running ?? false,
-        websocket: wsListener?.connected ?? false,
+        scheduler: sitePipelines.some(sp => sp.scheduler.running),
+        websocket: sitePipelines.some(sp => sp.wsListener.connected),
         metricsPort: metricsServer?.port ?? 0,
       };
     },
