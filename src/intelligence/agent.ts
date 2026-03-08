@@ -30,6 +30,12 @@ const noopLogger: Logger = {
   debug: () => {},
 };
 
+/** Optional callbacks for monitoring agent behavior */
+export interface AgentCallbacks {
+  onTokenUsage?: (usage: { input_tokens: number; output_tokens: number; cache_read_tokens: number; cache_creation_tokens: number }) => void;
+  onAnalysisComplete?: (status: 'success' | 'error') => void;
+}
+
 /** Agent interface returned by createAgent */
 export interface Agent {
   analyze: (analysisType?: AnalysisType) => Promise<AnalysisResult | null>;
@@ -50,6 +56,7 @@ export function createAgent(
   db: Database.Database,
   config: AgentConfig,
   logger?: Logger,
+  callbacks?: AgentCallbacks,
 ): Agent {
   const log = logger ?? noopLogger;
   const { model, max_turns, baseline_min_samples } = config.intelligence;
@@ -134,73 +141,78 @@ export function createAgent(
     let totalCacheReadTokens = 0;
     let turns = 0;
 
-    // Manual agentic loop
-    for (let turn = 0; turn < max_turns; turn++) {
-      turns++;
+    try {
+      // Manual agentic loop
+      for (let turn = 0; turn < max_turns; turn++) {
+        turns++;
 
-      const response = await client.messages.create({
-        model,
-        max_tokens: 4096,
-        system: SYSTEM_PROMPT as Anthropic.TextBlockParam[],
-        tools: tools as Anthropic.Tool[],
-        messages,
-      });
+        const response = await client.messages.create({
+          model,
+          max_tokens: 4096,
+          system: SYSTEM_PROMPT as Anthropic.TextBlockParam[],
+          tools: tools as Anthropic.Tool[],
+          messages,
+        });
 
-      // Track token usage
-      const usage = response.usage as {
-        input_tokens: number;
-        output_tokens: number;
-        cache_creation_input_tokens?: number;
-        cache_read_input_tokens?: number;
-      };
-      totalInputTokens += usage.input_tokens;
-      totalOutputTokens += usage.output_tokens;
-      totalCacheCreationTokens += usage.cache_creation_input_tokens ?? 0;
-      totalCacheReadTokens += usage.cache_read_input_tokens ?? 0;
+        // Track token usage
+        const usage = response.usage as {
+          input_tokens: number;
+          output_tokens: number;
+          cache_creation_input_tokens?: number;
+          cache_read_input_tokens?: number;
+        };
+        totalInputTokens += usage.input_tokens;
+        totalOutputTokens += usage.output_tokens;
+        totalCacheCreationTokens += usage.cache_creation_input_tokens ?? 0;
+        totalCacheReadTokens += usage.cache_read_input_tokens ?? 0;
 
-      // Push assistant response to messages
-      messages.push({ role: 'assistant', content: response.content });
+        // Push assistant response to messages
+        messages.push({ role: 'assistant', content: response.content });
 
-      // If not tool_use, we have the final response
-      if (response.stop_reason !== 'tool_use') {
-        break;
-      }
+        // If not tool_use, we have the final response
+        if (response.stop_reason !== 'tool_use') {
+          break;
+        }
 
-      // Execute tools and build tool results
-      const toolResults: Anthropic.ToolResultBlockParam[] = [];
-      for (const block of response.content) {
-        if (block.type === 'tool_use') {
-          const handler = toolMap.get(block.name);
-          if (handler) {
-            try {
-              const result = await handler(block.input as Record<string, unknown>);
+        // Execute tools and build tool results
+        const toolResults: Anthropic.ToolResultBlockParam[] = [];
+        for (const block of response.content) {
+          if (block.type === 'tool_use') {
+            const handler = toolMap.get(block.name);
+            if (handler) {
+              try {
+                const result = await handler(block.input as Record<string, unknown>);
+                toolResults.push({
+                  type: 'tool_result',
+                  tool_use_id: block.id,
+                  content: result,
+                });
+              } catch (err) {
+                log.error(`Tool ${block.name} failed: ${err}`);
+                toolResults.push({
+                  type: 'tool_result',
+                  tool_use_id: block.id,
+                  content: JSON.stringify({ error: String(err) }),
+                  is_error: true,
+                });
+              }
+            } else {
+              log.warn(`Unknown tool requested: ${block.name}`);
               toolResults.push({
                 type: 'tool_result',
                 tool_use_id: block.id,
-                content: result,
-              });
-            } catch (err) {
-              log.error(`Tool ${block.name} failed: ${err}`);
-              toolResults.push({
-                type: 'tool_result',
-                tool_use_id: block.id,
-                content: JSON.stringify({ error: String(err) }),
+                content: JSON.stringify({ error: `Unknown tool: ${block.name}` }),
                 is_error: true,
               });
             }
-          } else {
-            log.warn(`Unknown tool requested: ${block.name}`);
-            toolResults.push({
-              type: 'tool_result',
-              tool_use_id: block.id,
-              content: JSON.stringify({ error: `Unknown tool: ${block.name}` }),
-              is_error: true,
-            });
           }
         }
-      }
 
-      messages.push({ role: 'user', content: toolResults });
+        messages.push({ role: 'user', content: toolResults });
+      }
+    } catch (err) {
+      callbacks?.onAnalysisComplete?.('error');
+      throw err;
     }
 
     // Parse recommendations from final response text
@@ -274,6 +286,10 @@ export function createAgent(
       turns,
       timestamp: new Date().toISOString(),
     };
+
+    // Invoke callbacks after successful analysis
+    callbacks?.onTokenUsage?.(result.token_usage);
+    callbacks?.onAnalysisComplete?.('success');
 
     lastResult = result;
     log.info(
