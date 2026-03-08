@@ -63,11 +63,11 @@
 
 ### Output — REST API
 
-- [ ] **API-01**: REST API exposes current network status and device health
-- [ ] **API-02**: REST API exposes active recommendations with severity and details
-- [ ] **API-03**: REST API exposes historical telemetry data with time-range queries
+- [x] **API-01**: REST API exposes current network status and device health
+- [x] **API-02**: REST API exposes active recommendations with severity and details
+- [x] **API-03**: REST API exposes historical telemetry data with time-range queries
 - [ ] **API-04**: REST API supports webhook registration for pushing alerts to external services
-- [ ] **API-05**: REST API documented with OpenAPI/Swagger specification
+- [x] **API-05**: REST API documented with OpenAPI/Swagger specification
 
 ### Output — CLI
 
@@ -181,11 +181,11 @@
 | INTL-06 | Phase 3 | Complete |
 | INTL-07 | Phase 3 | Complete |
 | INTL-08 | Phase 3 | Complete |
-| API-01 | Phase 4 | Pending |
-| API-02 | Phase 4 | Pending |
-| API-03 | Phase 4 | Pending |
+| API-01 | Phase 4 | Complete |
+| API-02 | Phase 4 | Complete |
+| API-03 | Phase 4 | Complete |
 | API-04 | Phase 4 | Pending |
-| API-05 | Phase 4 | Pending |
+| API-05 | Phase 4 | Complete |
 | CLI-01 | Phase 4 | Pending |
 | CLI-02 | Phase 4 | Pending |
 | CLI-03 | Phase 4 | Pending |
