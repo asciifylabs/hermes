@@ -82,12 +82,13 @@ Plans:
   2. REST API supports webhook registration for pushing alerts to Slack, Discord, Home Assistant, and other external services
   3. CLI displays network status overview, active recommendations, historical trends, and supports natural language queries to the Claude agent
   4. Web dashboard shows real-time network topology, device health, active recommendations with severity indicators, historical charts, and auto-refreshes with live data
-**Plans**: TBD
+**Plans:** 4 plans
 
 Plans:
-- [ ] 04-01: TBD
-- [ ] 04-02: TBD
-- [ ] 04-03: TBD
+- [ ] 04-01-PLAN.md — Fastify API server with core routes (status, recommendations, telemetry, query) and OpenAPI docs
+- [ ] 04-02-PLAN.md — Webhook CRUD, HMAC-signed dispatch, SSE event streaming, and event bus
+- [ ] 04-03-PLAN.md — CLI with Commander.js (status, ask, recommendations, history subcommands)
+- [ ] 04-04-PLAN.md — Web dashboard (vanilla HTML/JS/CSS with Chart.js and SSE live updates)
 
 ### Phase 5: Hardening
 **Goal**: Agent runs reliably in production with multi-site support, self-monitoring, and graceful degradation
@@ -113,5 +114,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 | 1. Foundation | 3/3 | Complete | 2026-03-08 |
 | 2. Data Pipeline | 5/5 | Complete | 2026-03-08 |
 | 3. Intelligence | 0/3 | Not started | - |
-| 4. Interfaces | 0/3 | Not started | - |
+| 4. Interfaces | 0/4 | Not started | - |
 | 5. Hardening | 0/2 | Not started | - |
