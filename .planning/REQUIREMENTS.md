@@ -35,18 +35,18 @@
 
 ### Baseline & Memory
 
-- [ ] **BASE-01**: Agent learns normal traffic patterns per AP over a configurable observation period
-- [ ] **BASE-02**: Agent establishes baseline client counts, bandwidth, and RF conditions per time-of-day/week
+- [x] **BASE-01**: Agent learns normal traffic patterns per AP over a configurable observation period
+- [x] **BASE-02**: Agent establishes baseline client counts, bandwidth, and RF conditions per time-of-day/week
 - [ ] **BASE-03**: Agent stores past recommendations with timestamps and tracks whether they were acted on
-- [ ] **BASE-04**: Agent tracks network topology changes over time (new devices, removals, moves, config changes)
-- [ ] **BASE-05**: Agent tracks anomaly history and resolution status to suppress known issues
-- [ ] **BASE-06**: Agent runs in observation-only mode during initial baseline period (no recommendations)
+- [x] **BASE-04**: Agent tracks network topology changes over time (new devices, removals, moves, config changes)
+- [x] **BASE-05**: Agent tracks anomaly history and resolution status to suppress known issues
+- [x] **BASE-06**: Agent runs in observation-only mode during initial baseline period (no recommendations)
 
 ### Intelligence
 
 - [ ] **INTL-01**: Claude agent analyzes RF environment and recommends channel selection, power adjustments, and band steering
 - [ ] **INTL-02**: Claude agent analyzes security posture: VLAN segmentation gaps, unknown/unauthorized clients, IDS/IPS event patterns
-- [ ] **INTL-03**: Claude agent detects anomalies: bandwidth spikes, unusual client behavior, topology changes, device health degradation
+- [x] **INTL-03**: Claude agent detects anomalies: bandwidth spikes, unusual client behavior, topology changes, device health degradation
 - [ ] **INTL-04**: Claude agent provides capacity planning: AP load distribution, bandwidth trends, growth projections
 - [ ] **INTL-05**: Claude agent uses tool-use to query telemetry store, fetch device details, and compare against baselines
 - [ ] **INTL-06**: Claude agent sends delta-only payloads (changes since last analysis) to manage API costs
@@ -167,15 +167,15 @@
 | METR-01 | Phase 2 | Complete |
 | METR-02 | Phase 2 | Complete |
 | METR-03 | Phase 2 | Complete |
-| BASE-01 | Phase 3 | Pending |
-| BASE-02 | Phase 3 | Pending |
+| BASE-01 | Phase 3 | Complete |
+| BASE-02 | Phase 3 | Complete |
 | BASE-03 | Phase 3 | Pending |
-| BASE-04 | Phase 3 | Pending |
-| BASE-05 | Phase 3 | Pending |
-| BASE-06 | Phase 3 | Pending |
+| BASE-04 | Phase 3 | Complete |
+| BASE-05 | Phase 3 | Complete |
+| BASE-06 | Phase 3 | Complete |
 | INTL-01 | Phase 3 | Pending |
 | INTL-02 | Phase 3 | Pending |
-| INTL-03 | Phase 3 | Pending |
+| INTL-03 | Phase 3 | Complete |
 | INTL-04 | Phase 3 | Pending |
 | INTL-05 | Phase 3 | Pending |
 | INTL-06 | Phase 3 | Pending |

@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 02-05-PLAN.md
-last_updated: "2026-03-08T13:48:02.892Z"
+stopped_at: Completed 03-01-PLAN.md
+last_updated: "2026-03-08T14:04:36.086Z"
 last_activity: 2026-03-08 -- Completed 02-04 (Prometheus metrics)
 progress:
   total_phases: 5
   completed_phases: 2
-  total_plans: 8
-  completed_plans: 8
+  total_plans: 11
+  completed_plans: 9
   percent: 88
 ---
 
@@ -21,16 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-08)
 
 **Core value:** Continuously watches your entire UniFi network so you don't have to -- surfacing RF issues, security gaps, anomalies, and optimization opportunities with specific, actionable recommendations backed by historical context.
-**Current focus:** Phase 2: Data Pipeline
+**Current focus:** Phase 3: Intelligence
 
 ## Current Position
 
-Phase: 2 of 5 (Data Pipeline)
-Plan: 4 of 5 in current phase
+Phase: 3 of 5 (Intelligence)
+Plan: 1 of 3 in current phase
 Status: In Progress
-Last activity: 2026-03-08 -- Completed 02-04 (Prometheus metrics)
+Last activity: 2026-03-08 -- Completed 03-01 (Baseline engine and anomaly detection)
 
-Progress: [█████████░] 88%
+Progress: [████████░░] 82%
 
 ## Performance Metrics
 
@@ -56,6 +56,7 @@ Progress: [█████████░] 88%
 | Phase 02-data-pipeline P04 | 3 min | 3 tasks | 8 files |
 | Phase 02-data-pipeline P03 | 4 | 2 tasks | 11 files |
 | Phase 02 P05 | 3 | 2 tasks | 3 files |
+| Phase 03-intelligence P01 | 4 | 2 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -91,6 +92,9 @@ Recent decisions affecting current work:
 - [Phase 02]: Pipeline creates silent pino logger if none provided to avoid null checks
 - [Phase 02]: withInterval() wraps collectors to override intervalMs from config without modifying originals
 - [Phase 02]: refreshAuth callback uses stat/health GET to trigger cookie refresh for WebSocket reconnect
+- [Phase 03-01]: Full recompute from telemetry_hourly for baseline simplicity and idempotency
+- [Phase 03-01]: ISO 8601 strftime format in SQLite WHERE clause to match project timestamp convention
+- [Phase 03-01]: Population stddev (not sample) since we compute over all observed values
 
 ### Pending Todos
 
@@ -103,6 +107,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-08T13:44:17.581Z
-Stopped at: Completed 02-05-PLAN.md
+Last session: 2026-03-08T14:04:36.085Z
+Stopped at: Completed 03-01-PLAN.md
 Resume file: None
