@@ -130,7 +130,7 @@ export function createPipeline(config: SentinelConfig, logger?: pino.Logger): Pi
     await client.connect();
 
     // 2. Create metrics registry, updater, and optionally server (shared)
-    const { registry, metrics } = createMetricsRegistry();
+    const { registry, metrics, health } = createMetricsRegistry();
     const updater = createMetricsUpdater(metrics, log);
 
     if (config.metrics.enabled) {
@@ -140,7 +140,7 @@ export function createPipeline(config: SentinelConfig, logger?: pino.Logger): Pi
     // 3. Set up intelligence with circuit breaker (if configured)
     if (config.intelligence && process.env.ANTHROPIC_API_KEY) {
       try {
-        const db = (await import('better-sqlite3')).default(config.db?.path ?? 'sentinel.db');
+        const db = (await import('better-sqlite3')).default(config.database?.path ?? 'sentinel.db');
         const { createTables } = await import('../db/schema.js');
         createTables(db);
 
