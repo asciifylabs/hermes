@@ -1,0 +1,39 @@
+# UniFi Sentinel Configuration
+# Copy this file to sentinel.yaml and adjust values for your environment.
+#
+# Credentials are NOT stored here -- set these environment variables:
+#   UNIFI_USERNAME=your_admin_username
+#   UNIFI_PASSWORD=your_admin_password
+
+unifi:
+  # IP address or hostname of your UniFi controller
+  host: 192.168.1.1
+  # Port (optional -- auto-detected based on controller type)
+  # port: 443
+  # UniFi site name (default: 'default')
+  site: default
+  # Accept self-signed TLS certificates (common for local controllers)
+  verify_ssl: false
+
+database:
+  # Path to SQLite database file
+  path: ./data/sentinel.db
+  # Enable WAL mode for better concurrent read performance
+  wal_mode: true
+  # Number of telemetry records to batch before writing to disk
+  batch_size: 100
+  # Maximum time (ms) to hold records in memory before flushing
+  flush_interval_ms: 5000
+  retention:
+    # Days to keep raw telemetry data (5-minute intervals)
+    raw_days: 7
+    # Days to keep hourly aggregated data
+    hourly_days: 90
+    # Days to keep daily aggregated data
+    daily_days: 365
+
+logging:
+  # Log level: trace, debug, info, warn, error, fatal
+  level: info
+  # Use human-readable output (pino-pretty) -- development only
+  pretty: false
