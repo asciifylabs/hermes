@@ -98,11 +98,12 @@ Plans:
   1. Agent monitors multiple UniFi sites from a single Sentinel instance with per-site isolation
   2. Agent monitors its own health: memory, CPU, API error rates, and Claude token usage
   3. Agent continues raw monitoring and alerting when the Claude API is unavailable, queuing events for analysis when connectivity returns
-**Plans**: TBD
+**Plans:** 3 plans
 
 Plans:
-- [ ] 05-01: TBD
-- [ ] 05-02: TBD
+- [ ] 05-01-PLAN.md — Multi-site config support and per-site pipeline instances
+- [ ] 05-02-PLAN.md — Self-health monitoring with process metrics and sentinel health gauges
+- [ ] 05-03-PLAN.md — Graceful degradation with circuit breaker and analysis queue
 
 ## Progress
 
@@ -115,4 +116,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 | 2. Data Pipeline | 5/5 | Complete | 2026-03-08 |
 | 3. Intelligence | 0/3 | Not started | - |
 | 4. Interfaces | 3/4 | In Progress|  |
-| 5. Hardening | 0/2 | Not started | - |
+| 5. Hardening | 0/3 | Not started | - |
