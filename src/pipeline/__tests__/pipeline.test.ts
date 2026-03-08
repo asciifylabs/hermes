@@ -57,9 +57,16 @@ vi.mock('../../websocket/event-router.js', () => ({
   createEventRouter: vi.fn(),
 }));
 
-vi.mock('../../websocket/event-buffer.js', () => ({
-  EventBuffer: vi.fn(),
-}));
+vi.mock('../../websocket/event-buffer.js', () => {
+  return {
+    EventBuffer: class MockEventBuffer {
+      push = vi.fn();
+      drain = vi.fn().mockReturnValue([]);
+      size = 0;
+      constructor(public maxSize?: number) {}
+    },
+  };
+});
 
 vi.mock('../../websocket/listener.js', () => ({
   createWebSocketListener: vi.fn(),
@@ -133,7 +140,7 @@ describe('createPipeline', () => {
       connect: vi.fn().mockResolvedValue(undefined),
       get: vi.fn().mockResolvedValue({ data: {} }),
       post: vi.fn().mockResolvedValue({ data: {} }),
-      axios: {},
+      axios: { defaults: { jar: {} } },
       profile: { type: 'network-application', port: 443, apiPrefix: '/proxy/network' },
     };
     (createUnifiClient as Mock).mockReturnValue(mockClient);
@@ -178,12 +185,6 @@ describe('createPipeline', () => {
         }),
       };
     });
-
-    (EventBuffer as unknown as Mock).mockImplementation(() => ({
-      push: vi.fn(),
-      drain: vi.fn().mockReturnValue([]),
-      size: 0,
-    }));
 
     mockWsListener = { start: vi.fn(), stop: vi.fn(), connected: false };
     (createWebSocketListener as Mock).mockReturnValue(mockWsListener);
@@ -289,7 +290,12 @@ describe('createPipeline', () => {
 
     await pipeline.start();
 
-    expect(EventBuffer).toHaveBeenCalledWith(1000);
+    // WebSocket listener receives the event buffer; verify it was created
+    expect(createWebSocketListener).toHaveBeenCalledWith(
+      expect.objectContaining({
+        eventBuffer: expect.objectContaining({ maxSize: 1000 }),
+      }),
+    );
   });
 
   it('start() creates WebSocket listener and starts it', async () => {
