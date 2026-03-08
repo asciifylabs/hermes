@@ -110,5 +110,18 @@ export function createTables(db: Database.Database): void {
       delivered INTEGER DEFAULT 0,
       FOREIGN KEY (webhook_id) REFERENCES webhooks(id) ON DELETE CASCADE
     );
+
+    CREATE TABLE IF NOT EXISTS analysis_queue (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      site TEXT NOT NULL,
+      analysis_type TEXT NOT NULL DEFAULT 'comprehensive',
+      trigger_reason TEXT,
+      queued_at TEXT NOT NULL,
+      processed_at TEXT,
+      expired INTEGER DEFAULT 0
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_analysis_queue_pending
+      ON analysis_queue (processed_at) WHERE processed_at IS NULL AND expired = 0;
   `);
 }
