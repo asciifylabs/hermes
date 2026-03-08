@@ -17,6 +17,7 @@ import { statusRoutes } from './routes/status.js';
 import { recommendationRoutes } from './routes/recommendations.js';
 import { telemetryRoutes } from './routes/telemetry.js';
 import { queryRoutes } from './routes/query.js';
+import { webhookRoutes } from './routes/webhooks.js';
 
 declare module 'fastify' {
   interface FastifyInstance {
@@ -77,6 +78,7 @@ export async function createApiServer(deps: ApiDeps) {
   await app.register(recommendationRoutes, { prefix: '/api' });
   await app.register(telemetryRoutes, { prefix: '/api' });
   await app.register(queryRoutes, { prefix: '/api' });
+  await app.register(webhookRoutes, { prefix: '/api' });
 
   return app;
 }
