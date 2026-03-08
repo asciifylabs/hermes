@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 05-01-PLAN.md
-last_updated: "2026-03-08T14:58:06.564Z"
+stopped_at: Completed 05-03-PLAN.md
+last_updated: "2026-03-08T15:04:56.079Z"
 last_activity: 2026-03-08 -- Completed 05-01 (Multi-Site Support)
 progress:
   total_phases: 5
-  completed_phases: 4
+  completed_phases: 5
   total_plans: 18
-  completed_plans: 17
+  completed_plans: 18
   percent: 93
 ---
 
@@ -66,6 +66,7 @@ Progress: [█████████░] 93%
 | Phase 04-interfaces P02 | 4 | 2 tasks | 9 files |
 | Phase 05-hardening P02 | 3 | 2 tasks | 4 files |
 | Phase 05 P01 | 3 | 2 tasks | 5 files |
+| Phase 05-hardening P03 | 5 | 2 tasks | 9 files |
 
 ## Accumulated Context
 
@@ -129,6 +130,9 @@ Recent decisions affecting current work:
 - [Phase 05-02]: try/catch wraps agentic loop to invoke onAnalysisComplete error before re-throwing
 - [Phase 05]: Keep unifi.site for backward compat; add optional unifi.sites array with precedence
 - [Phase 05]: Per-site pipeline isolation: each site gets own scheduler, collectors, WebSocket; shared client and registry
+- [Phase 05-03]: Hand-rolled circuit breaker (~80 lines) instead of opossum dependency
+- [Phase 05-03]: DegradedAnalysis as separate module (not inline in pipeline) for testability
+- [Phase 05-03]: Fallback called on every failure for consistent enqueue behavior
 
 ### Pending Todos
 
@@ -141,6 +145,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-08T14:58:06.562Z
-Stopped at: Completed 05-01-PLAN.md
+Last session: 2026-03-08T15:04:56.078Z
+Stopped at: Completed 05-03-PLAN.md
 Resume file: None

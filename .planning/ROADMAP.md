@@ -16,7 +16,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 2: Data Pipeline** - Telemetry collection across all device types, WebSocket real-time events, and Prometheus metrics export
 - [ ] **Phase 3: Intelligence** - Claude agent with tool-use analyzing telemetry, baseline profiling, anomaly detection, and actionable recommendations
 - [ ] **Phase 4: Interfaces** - REST API, CLI with natural language queries, and web dashboard for consuming status and recommendations
-- [ ] **Phase 5: Hardening** - Multi-site support, self-health monitoring, graceful degradation, and operational polish
+- [x] **Phase 5: Hardening** - Multi-site support, self-health monitoring, graceful degradation, and operational polish (completed 2026-03-08)
 
 ## Phase Details
 
@@ -98,7 +98,7 @@ Plans:
   1. Agent monitors multiple UniFi sites from a single Sentinel instance with per-site isolation
   2. Agent monitors its own health: memory, CPU, API error rates, and Claude token usage
   3. Agent continues raw monitoring and alerting when the Claude API is unavailable, queuing events for analysis when connectivity returns
-**Plans:** 3 plans
+**Plans:** 3/3 plans complete
 
 Plans:
 - [ ] 05-01-PLAN.md — Multi-site config support and per-site pipeline instances
@@ -116,4 +116,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 | 2. Data Pipeline | 5/5 | Complete | 2026-03-08 |
 | 3. Intelligence | 0/3 | Not started | - |
 | 4. Interfaces | 3/4 | In Progress|  |
-| 5. Hardening | 0/3 | Not started | - |
+| 5. Hardening | 3/3 | Complete   | 2026-03-08 |
