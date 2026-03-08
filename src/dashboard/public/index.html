@@ -1,1 +1,76 @@
-<html><body><h1>UniFi Sentinel Dashboard</h1></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniFi Sentinel Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <header class="header">
+    <h1>UniFi Sentinel</h1>
+    <div class="connection-status">
+      <span id="status-indicator" class="status-indicator disconnected"></span>
+      <span id="status-text">Disconnected</span>
+    </div>
+  </header>
+
+  <section class="status-bar" aria-label="Status summary">
+    <div class="status-bar-item">
+      <span class="status-bar-label">Devices</span>
+      <span id="device-count" class="status-bar-value">--</span>
+    </div>
+    <div class="status-bar-item">
+      <span class="status-bar-label">Last Updated</span>
+      <span id="last-updated" class="status-bar-value">--</span>
+    </div>
+    <div class="status-bar-item">
+      <span class="status-bar-label">SSE</span>
+      <span id="sse-status" class="status-bar-value">Disconnected</span>
+    </div>
+  </section>
+
+  <main class="main-layout">
+    <section class="device-grid-section" aria-label="Device inventory">
+      <h2>Devices</h2>
+      <div id="device-grid" class="device-grid">
+        <p class="empty-state">No devices found</p>
+      </div>
+    </section>
+
+    <aside class="recommendations-section" aria-label="Recommendations">
+      <h2>Recommendations</h2>
+      <div id="recommendations-panel" class="recommendations-panel">
+        <p class="empty-state">No active recommendations</p>
+      </div>
+    </aside>
+  </main>
+
+  <section class="charts-section" aria-label="Historical charts">
+    <div class="charts-header">
+      <h2>Historical Metrics</h2>
+      <div class="time-range-selector" role="group" aria-label="Time range">
+        <button class="time-range-btn" data-hours="6">6h</button>
+        <button class="time-range-btn active" data-hours="24">24h</button>
+        <button class="time-range-btn" data-hours="168">7d</button>
+      </div>
+    </div>
+    <div class="charts-grid">
+      <div class="chart-container">
+        <h3>Client Count</h3>
+        <canvas id="client-count-chart"></canvas>
+        <p id="client-count-empty" class="chart-empty-state" hidden>No data available</p>
+      </div>
+      <div class="chart-container">
+        <h3>Channel Utilization</h3>
+        <canvas id="channel-util-chart"></canvas>
+        <p id="channel-util-empty" class="chart-empty-state" hidden>No data available</p>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
