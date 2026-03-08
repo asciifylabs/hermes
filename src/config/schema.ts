@@ -30,6 +30,11 @@ export const UnifiSchema = z.object({
   verify_ssl: z.boolean().default(false),
 });
 
+export const MetricsSchema = z.object({
+  enabled: z.boolean().default(true),
+  port: z.number().int().positive().default(9090),
+});
+
 export const SentinelConfigSchema = z.object({
   unifi: UnifiSchema.default({
     host: 'localhost',
@@ -50,6 +55,10 @@ export const SentinelConfigSchema = z.object({
   logging: LoggingSchema.default({
     level: 'info',
     pretty: false,
+  }),
+  metrics: MetricsSchema.default({
+    enabled: true,
+    port: 9090,
   }),
 });
 
