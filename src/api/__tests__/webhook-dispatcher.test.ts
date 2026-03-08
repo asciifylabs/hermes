@@ -108,7 +108,7 @@ describe('WebhookDispatcher', () => {
 
     // Should only fire to the recommendation webhook, not the alert one
     expect(mockFetch).toHaveBeenCalledOnce();
-    expect(mockFetch.mock.calls[0][0]).toBe('https://example.com/rec');
+    expect(mockFetch.mock.calls[0]?.[0]).toBe('https://example.com/rec');
   });
 
   it('handles fetch failure gracefully and records failed delivery', async () => {

@@ -18,6 +18,9 @@ import { recommendationRoutes } from './routes/recommendations.js';
 import { telemetryRoutes } from './routes/telemetry.js';
 import { queryRoutes } from './routes/query.js';
 import { webhookRoutes } from './routes/webhooks.js';
+import { eventRoutes } from './routes/events.js';
+import { createEventBus, type EventBus } from './event-bus.js';
+import { createWebhookDispatcher } from './webhook-dispatcher.js';
 
 declare module 'fastify' {
   interface FastifyInstance {
@@ -30,6 +33,7 @@ declare module 'fastify' {
 export interface ApiDeps {
   db: Database.Database;
   agent?: Agent;
+  eventBus?: EventBus;
   logger?: boolean | object;
   config: SentinelConfig;
 }
@@ -49,6 +53,13 @@ export async function createApiServer(deps: ApiDeps) {
   if (deps.agent) {
     app.decorate('agent', deps.agent);
   }
+
+  // Event bus for SSE and webhooks
+  const eventBus = deps.eventBus ?? createEventBus();
+  app.decorate('eventBus', eventBus);
+
+  // Wire webhook dispatcher to event bus
+  createWebhookDispatcher(deps.db, eventBus);
 
   await app.register(fastifyCors, { origin: true });
 
@@ -79,6 +90,7 @@ export async function createApiServer(deps: ApiDeps) {
   await app.register(telemetryRoutes, { prefix: '/api' });
   await app.register(queryRoutes, { prefix: '/api' });
   await app.register(webhookRoutes, { prefix: '/api' });
+  await app.register(eventRoutes, { prefix: '/api' });
 
   return app;
 }

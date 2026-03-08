@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import Fastify from 'fastify';
 import {
   serializerCompiler,
@@ -6,6 +6,7 @@ import {
   type ZodTypeProvider,
 } from 'fastify-type-provider-zod';
 import Database from 'better-sqlite3';
+import http from 'node:http';
 import { createTables } from '../../db/schema.js';
 import { createEventBus } from '../event-bus.js';
 import { eventRoutes } from '../routes/events.js';
@@ -22,76 +23,126 @@ function buildApp(db: Database.Database, eventBus = createEventBus()) {
 
 describe('GET /api/events (SSE)', () => {
   let db: Database.Database;
+  let app: ReturnType<typeof buildApp>;
 
   beforeEach(() => {
     db = new Database(':memory:');
     createTables(db);
   });
 
-  it('returns 200 with text/event-stream Content-Type', async () => {
-    const app = buildApp(db);
-
-    // Use inject with a custom onResponse to handle streaming
-    const res = await app.inject({
-      method: 'GET',
-      url: '/api/events',
-    });
-
-    expect(res.statusCode).toBe(200);
-    expect(res.headers['content-type']).toBe('text/event-stream');
-    expect(res.headers['cache-control']).toBe('no-cache');
-    expect(res.headers['connection']).toBe('keep-alive');
+  afterEach(async () => {
+    if (app) {
+      await app.close();
+    }
   });
 
-  it('includes initial connection comment in response', async () => {
-    const app = buildApp(db);
+  it('returns 200 with text/event-stream Content-Type and initial comment', async () => {
+    const bus = createEventBus();
+    app = buildApp(db, bus);
+    await app.listen({ port: 0 });
+    const address = app.server.address();
+    const port = typeof address === 'object' && address ? address.port : 0;
 
-    const res = await app.inject({
-      method: 'GET',
-      url: '/api/events',
+    const chunks: string[] = [];
+
+    await new Promise<void>((resolve, reject) => {
+      const req = http.get(`http://127.0.0.1:${port}/api/events`, (res) => {
+        expect(res.statusCode).toBe(200);
+        expect(res.headers['content-type']).toBe('text/event-stream');
+        expect(res.headers['cache-control']).toBe('no-cache');
+
+        res.setEncoding('utf8');
+        res.on('data', (chunk: string) => {
+          chunks.push(chunk);
+          // After receiving initial comment, close
+          if (chunks.join('').includes(': connected')) {
+            req.destroy();
+            resolve();
+          }
+        });
+        res.on('error', () => resolve()); // destroyed socket
+      });
+      req.on('error', () => resolve());
+      setTimeout(() => reject(new Error('Timeout')), 3000);
     });
 
-    expect(res.payload).toContain(': connected');
+    expect(chunks.join('')).toContain(': connected');
   });
 
   it('streams SSE-formatted events when event bus emits', async () => {
     const bus = createEventBus();
-    const app = buildApp(db, bus);
+    app = buildApp(db, bus);
+    await app.listen({ port: 0 });
+    const address = app.server.address();
+    const port = typeof address === 'object' && address ? address.port : 0;
 
-    // Emit an event before the response is collected (for inject-based testing)
-    // Since inject collects the full response, we schedule the emit during handler execution
-    const originalEmit = bus.emit.bind(bus);
-    let emitted = false;
-    const patchedBus = {
-      ...bus,
-      on: (handler: (data: { type: string; payload: unknown }) => void) => {
-        const unsub = bus.on((data) => {
-          handler(data);
+    const chunks: string[] = [];
+
+    await new Promise<void>((resolve, reject) => {
+      const req = http.get(`http://127.0.0.1:${port}/api/events`, (res) => {
+        res.setEncoding('utf8');
+        res.on('data', (chunk: string) => {
+          chunks.push(chunk);
+          // After receiving connected comment, emit an event
+          if (chunks.join('').includes(': connected') && !chunks.join('').includes('event:')) {
+            bus.emit('recommendation', { title: 'Channel change on AP-1' });
+          }
+          // After receiving the SSE event, close
+          if (chunks.join('').includes('event: recommendation')) {
+            req.destroy();
+            resolve();
+          }
         });
-        // Emit after subscription is established
-        if (!emitted) {
-          emitted = true;
-          setTimeout(() => originalEmit('recommendation', { title: 'Test' }), 10);
-        }
-        return unsub;
-      },
-      emit: originalEmit,
-    };
-
-    const app2 = Fastify().withTypeProvider<ZodTypeProvider>();
-    app2.setValidatorCompiler(validatorCompiler);
-    app2.setSerializerCompiler(serializerCompiler);
-    app2.decorate('db', db);
-    app2.decorate('eventBus', patchedBus);
-    app2.register(eventRoutes, { prefix: '/api' });
-
-    const res = await app2.inject({
-      method: 'GET',
-      url: '/api/events',
+        res.on('error', () => resolve());
+      });
+      req.on('error', () => resolve());
+      setTimeout(() => reject(new Error('Timeout')), 3000);
     });
 
-    // The response should contain SSE-formatted event
-    expect(res.payload).toContain('event: recommendation');
-    expect(res.payload).toContain('data: {"title":"Test"}');
+    const full = chunks.join('');
+    expect(full).toContain('event: recommendation');
+    expect(full).toContain('data: {"title":"Channel change on AP-1"}');
+  });
+
+  it('client disconnect removes the subscriber from event bus', async () => {
+    const bus = createEventBus();
+    app = buildApp(db, bus);
+    await app.listen({ port: 0 });
+    const address = app.server.address();
+    const port = typeof address === 'object' && address ? address.port : 0;
+
+    // Track subscriber count via a wrapper
+    let subscriberCount = 0;
+    const originalOn = bus.on.bind(bus);
+    bus.on = (handler) => {
+      subscriberCount++;
+      const unsub = originalOn(handler);
+      return () => {
+        subscriberCount--;
+        unsub();
+      };
+    };
+
+    await new Promise<void>((resolve, reject) => {
+      const req = http.get(`http://127.0.0.1:${port}/api/events`, (res) => {
+        res.setEncoding('utf8');
+        res.on('data', (chunk: string) => {
+          if (chunk.includes(': connected')) {
+            expect(subscriberCount).toBe(1);
+            req.destroy();
+          }
+        });
+        res.on('error', () => {});
+      });
+      req.on('error', () => {});
+      req.on('close', () => {
+        // Give server time to process the close event
+        setTimeout(() => {
+          expect(subscriberCount).toBe(0);
+          resolve();
+        }, 50);
+      });
+      setTimeout(() => reject(new Error('Timeout')), 3000);
+    });
   });
 });
