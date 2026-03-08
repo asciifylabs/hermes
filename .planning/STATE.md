@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: completed
-stopped_at: Completed 02-01-PLAN.md
-last_updated: "2026-03-08T13:31:10.714Z"
-last_activity: 2026-03-08 -- Completed 01-03 (SQLite persistence layer)
+status: in-progress
+stopped_at: Completed 02-02-PLAN.md
+last_updated: "2026-03-08T13:31:19Z"
+last_activity: 2026-03-08 -- Completed 02-02 (Real-time events and scheduler)
 progress:
   total_phases: 5
   completed_phases: 1
   total_plans: 8
-  completed_plans: 4
-  percent: 100
+  completed_plans: 5
+  percent: 63
 ---
 
 # Project State
@@ -26,18 +26,18 @@ See: .planning/PROJECT.md (updated 2026-03-08)
 ## Current Position
 
 Phase: 2 of 5 (Data Pipeline)
-Plan: 1 of 5 in current phase
+Plan: 2 of 5 in current phase
 Status: In Progress
-Last activity: 2026-03-08 -- Completed 02-01 (Core collectors)
+Last activity: 2026-03-08 -- Completed 02-02 (Real-time events and scheduler)
 
-Progress: [█████░░░░░] 50%
+Progress: [██████░░░░] 63%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 3
+- Total plans completed: 5
 - Average duration: 4 min
-- Total execution time: 0.18 hours
+- Total execution time: 0.28 hours
 
 **By Phase:**
 
@@ -46,12 +46,13 @@ Progress: [█████░░░░░] 50%
 | 01-foundation | 3/3 | 11 min | 4 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (4 min), 01-02 (3 min), 01-03 (4 min)
+- Last 5 plans: 01-01 (4 min), 01-02 (3 min), 01-03 (4 min), 02-01 (3 min), 02-02 (5 min)
 - Trend: stable
 
 *Updated after each plan completion*
 | Phase 01-foundation P03 | 4 min | 2 tasks | 10 files |
 | Phase 02-data-pipeline P01 | 3 min | 2 tasks | 11 files |
+| Phase 02-data-pipeline P02 | 5 min | 3 tasks | 11 files |
 
 ## Accumulated Context
 
@@ -74,6 +75,10 @@ Recent decisions affecting current work:
 - [Phase 02-01]: Collector factory functions (not classes) return Collector interface for simplicity
 - [Phase 02-01]: Client collector aggregates per-AP counts only to avoid Prometheus cardinality explosion
 - [Phase 02-01]: Endpoints stored without /api/s/{site} prefix; collectors build full path at call time
+- [Phase 02-02]: WebSocket listener accepts raw dependencies (host, port, cookieJar) not full UnifiClient
+- [Phase 02-02]: refreshAuth callback called before every reconnect to avoid stale cookie pitfall
+- [Phase 02-02]: EventRouter uses onCritical() to bulk-register handler for all critical event keys
+- [Phase 02-02]: Scheduler fires collectors immediately on start with fire-and-forget pattern
 
 ### Pending Todos
 
@@ -86,6 +91,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-08T13:31:10.712Z
-Stopped at: Completed 02-01-PLAN.md
+Last session: 2026-03-08T13:31:19Z
+Stopped at: Completed 02-02-PLAN.md
 Resume file: None

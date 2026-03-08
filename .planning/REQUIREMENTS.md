@@ -27,11 +27,11 @@
 
 ### Real-Time Monitoring
 
-- [ ] **RT-01**: Agent subscribes to UniFi WebSocket event stream for real-time events
-- [ ] **RT-02**: Agent triggers immediate analysis when critical events arrive (device down, IDS alert, new unknown client)
-- [ ] **RT-03**: Agent runs scheduled comprehensive network analysis at configurable intervals (default 15 min)
-- [ ] **RT-04**: Agent automatically reconnects WebSocket with exponential backoff on disconnection
-- [ ] **RT-05**: Agent buffers events during brief disconnections and processes on reconnect
+- [x] **RT-01**: Agent subscribes to UniFi WebSocket event stream for real-time events
+- [x] **RT-02**: Agent triggers immediate analysis when critical events arrive (device down, IDS alert, new unknown client)
+- [x] **RT-03**: Agent runs scheduled comprehensive network analysis at configurable intervals (default 15 min)
+- [x] **RT-04**: Agent automatically reconnects WebSocket with exponential backoff on disconnection
+- [x] **RT-05**: Agent buffers events during brief disconnections and processes on reconnect
 
 ### Baseline & Memory
 
@@ -159,11 +159,11 @@
 | COLL-07 | Phase 2 | Complete |
 | COLL-08 | Phase 2 | Pending |
 | COLL-09 | Phase 2 | Pending |
-| RT-01 | Phase 2 | Pending |
-| RT-02 | Phase 2 | Pending |
-| RT-03 | Phase 2 | Pending |
-| RT-04 | Phase 2 | Pending |
-| RT-05 | Phase 2 | Pending |
+| RT-01 | Phase 2 | Complete |
+| RT-02 | Phase 2 | Complete |
+| RT-03 | Phase 2 | Complete |
+| RT-04 | Phase 2 | Complete |
+| RT-05 | Phase 2 | Complete |
 | METR-01 | Phase 2 | Pending |
 | METR-02 | Phase 2 | Pending |
 | METR-03 | Phase 2 | Pending |
