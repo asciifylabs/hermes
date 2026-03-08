@@ -91,12 +91,12 @@
 
 ### Operations
 
-- [ ] **OPS-01**: All configuration via YAML file with sensible defaults
+- [x] **OPS-01**: All configuration via YAML file with sensible defaults
 - [ ] **OPS-02**: Support monitoring multiple UniFi sites from one Sentinel instance
 - [ ] **OPS-03**: Agent monitors its own health: memory, CPU, API error rates, Claude token usage
 - [ ] **OPS-04**: Agent continues monitoring if Claude API is unavailable (raw alerts only, queues for analysis)
-- [ ] **OPS-05**: Credentials stored via environment variables, not in config file
-- [ ] **OPS-06**: Structured logging with configurable levels
+- [x] **OPS-05**: Credentials stored via environment variables, not in config file
+- [x] **OPS-06**: Structured logging with configurable levels
 
 ## v2 Requirements
 
@@ -147,9 +147,9 @@
 | PERS-03 | Phase 1 | Pending |
 | PERS-04 | Phase 1 | Pending |
 | PERS-05 | Phase 1 | Pending |
-| OPS-01 | Phase 1 | Pending |
-| OPS-05 | Phase 1 | Pending |
-| OPS-06 | Phase 1 | Pending |
+| OPS-01 | Phase 1 | Complete |
+| OPS-05 | Phase 1 | Complete |
+| OPS-06 | Phase 1 | Complete |
 | COLL-01 | Phase 2 | Pending |
 | COLL-02 | Phase 2 | Pending |
 | COLL-03 | Phase 2 | Pending |
