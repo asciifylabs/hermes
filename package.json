@@ -21,6 +21,7 @@
   },
   "homepage": "https://github.com/asciifylabs/hermes#readme",
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.78.0",
     "axios": "^1.13.6",
     "axios-cookiejar-support": "^6.0.5",
     "better-sqlite3": "^12.6.2",
