@@ -1,0 +1,19 @@
+services:
+  sentinel:
+    build: .
+    container_name: unifi-sentinel
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+      - "9090:9090"
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+      - sentinel-data:/app/data
+    environment:
+      - UNIFI_USERNAME=${UNIFI_USERNAME}
+      - UNIFI_PASSWORD=${UNIFI_PASSWORD}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - SENTINEL_CONFIG=/app/config.yaml
+
+volumes:
+  sentinel-data:
